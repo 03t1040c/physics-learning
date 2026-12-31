@@ -1405,15 +1405,12 @@ html:has(body.portable) {
 <nav class="chapter-navigation" aria-label="前後の章"><a href="#special-relativity/principles"><small>次の章</small>2　光を追う船で測る</a></nav></section>
 
 <section class="chapter" id="special-relativity/principles">
-<p class="sr-topic">同じ光を二通りに測る · 02</p>
-<h2>光速の 6 割で光を追うと、船で測る光の速さは残りの 4 割？</h2>
-<p class="sr-intro">宇宙船の先端にあるランプを一瞬だけ点灯します。船も光も前へ進むので、船が速いほど光に引き離されにくくなります。では、船の人が測る光の速さも、その分だけ小さくなるでしょうか。</p>
-<h3>まず、誰がどこで測るのか</h3>
-<p>宇宙空間に、まっすぐな試験コースを想像してください。コース沿いには、互いの距離を一定に保つ観測所が並んでいます。この教材では、<strong>コースに対して止まっている側を「地上」</strong>と呼びます。地球や近くの星から望遠鏡で船を眺める場面ではありません。</p>
-<p>船はコースに沿って右へ、地上で測った光速の 6 割で進みます。光の通り道は真空です。重力の影響は無視し、船もコースも加速や回転をしないとします。</p>
-<p>各観測所が通過記録を作るには、二つの準備が要ります。</p>
-<ol><li><strong>場所に目盛りを付ける。</strong>出発点を 0 とし、地上の物差しで測った出発点からの距離を、各観測所の位置とします。</li>
-<li><strong>時計同士の時刻を合わせる。</strong>各観測所に時計を置きます。<a href="#special-relativity/event">第1章の光を往復させる方法</a>で、時計を合わせます。例えば出発点で 4 秒に光を送り、8 秒に戻ってきたら、折り返し地点の時計は反射の瞬間に 6 秒を示すよう調整します。これが時計の同期です。</li></ol>
+<p class="sr-topic">光の速さと時計の合わせ方 · 02</p>
+<h2>光を追う船で、光の往復を測る</h2>
+<p class="sr-intro">光速の 6 割で光を追えば、光に引き離される速さは残りの 4 割。ここまでは正しい計算です。問題は、この 4 割をそのまま船で測る光の速さに使えるかです。光を鏡で折り返せば、船の時計一台で違いを確かめられます。</p><div class="eq"><strong>先に結論</strong><p>船から 1 光秒先の鏡に光を送ると、往復に 2 秒かかる。これは測定で検証できる予測です。</p><p>その中点の 1 秒を反射時刻とする。ここには離れた時計を合わせる約束が入ります。</p></div>
+<h3>地上と船、二組の測定装置</h3>
+<p>宇宙空間に、まっすぐな試験コースを想像してください。コース沿いには互いの距離を一定に保つ観測所が並んでいます。この教材では、コースに対して止まっている側を<strong>地上</strong>と呼びます。</p>
+<p>地上の物差しで出発点から各観測所までの距離を測り、位置の目盛りを付けます。次に、各観測所の時計同士を<a href="#special-relativity/event">第1章の光を往復させる方法</a>で合わせます。これが時計の同期です。</p>
 <figure class="sr-figure"><svg viewBox="0 0 300 162" role="img" aria-label="地上に固定した三つの観測所。位置は違っても、合わせた時計はどれも0秒を示す。船は出発点を右へ通過する。">
 <g font-size="15" fill="currentColor" text-anchor="middle">
 <text x="156" y="20">地上の時計を合わせた後</text>
@@ -1425,31 +1422,51 @@ html:has(body.portable) {
 <g fill="var(--accent)"><text x="40" y="131">0 秒</text><text x="150" y="131">0 秒</text><text x="260" y="131">0 秒</text></g>
 <text x="40" y="154">出発点</text><text x="150" y="154">中間地点</text><text x="260" y="154">前方の点</text></g></svg>
 <figcaption>横線の目盛りで場所を区別し、各地点の時計で時刻を読む。地上の時計同士を合わせたので、船が出発点を通った瞬間を地上ではどこでも 0 秒と呼べる。</figcaption></figure>
-<p>光や船が目の前を通ったら、その観測所の位置と、その場の時計の読みを一組にして残します。こうして出来事に「どこで、いつ」を割り当てる仕組みを、ここでは<strong>座標系</strong>と呼びます。記録はあとで集めればよく、本部に報告が届いた時刻は使いません。</p>
-<h3>地上の時計が 1 秒を示したとき、船と光はどれだけ離れたか</h3>
-<p>船のランプが出発点を通る瞬間に、進行方向へ光を出します。出発点の時計の読みを 0 秒としましょう。観測所の報告から、<strong>地上の時計が 1 秒を示したときの通過記録</strong>だけを抜き出します。</p>
-<p>真空の光が 1 秒で進む距離を <strong>1 光秒</strong>といいます。約 30 万 km です。地上では光が 1 光秒進む間に、ランプもその 6 割、つまり 0.6 光秒進みます。</p>
+<p>光や船が観測所を通るたび、その場所と、その場の時計が示した時刻を記録します。こうして一つ一つの出来事に位置と時刻を割り当てる仕組みを、ここでは<strong>座標系</strong>と呼びます。</p>
+<p>船は地上に対して右へ光速の 6 割で進みます。船の前方には、同じ方向に同じ速さで飛ぶ観測機がいて、船から測ると静止しています。船の先端にランプと時計を、観測機に鏡を取り付けます。光は真空を進み、鏡はすぐに光を返すものとします。</p>
+<h3>地上で測る光と船の間隔</h3>
+<p>ランプが出発点を通るときに前方へ光を出し、地上でも船でも発光の時刻を 0 秒とします。真空の光が 1 秒で進む距離を <strong>1 光秒</strong>といいます。約 30 万 km です。</p>
+<p>地上の時計が 1 秒を示すときの通過記録を集めます。光が通った観測所は出発点から 1 光秒先、ランプが通った観測所は 0.6 光秒先です。</p>
 <figure class="sr-figure"><svg viewBox="0 0 300 270" role="img" aria-label="地上の時計で1秒後、ランプは0.6光秒、光は1光秒の位置。間隔は0.4光秒。"><text x="150" y="19" font-size="15" text-anchor="middle" fill="var(--accent)">地上に固定した目盛り</text><text x="12" y="46" font-size="15" text-anchor="start" fill="currentColor">0 秒</text><text x="143" y="46" font-size="15" text-anchor="middle" fill="currentColor">ランプから光を出す</text><path d="M40 75h220M40 75v10M62 75v5M84 75v10M106 75v5M128 75v10M150 75v5M172 75v10M194 75v5M216 75v10M238 75v5M260 75v10" fill="none" stroke="var(--accent)" stroke-width="1.8"/><path d="M23 58h22l13 8-13 8h-22z" fill="var(--extra)"/><circle cx="40" cy="66" r="4" fill="#151b26"/><path d="M60 66H140l-9 -5m9 5-9 5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="40" y="104" font-size="15" text-anchor="middle" fill="var(--accent)">0</text><text x="260" y="104" font-size="15" text-anchor="middle" fill="var(--accent)">1 光秒</text><text x="12" y="134" font-size="15" text-anchor="start" fill="currentColor">1 秒後</text><text x="172" y="159" font-size="15" text-anchor="middle" fill="var(--extra)">ランプ</text><text x="260" y="159" font-size="15" text-anchor="middle" fill="currentColor">光</text><path d="M155 170h22l13 8-13 8h-22z" fill="var(--extra)"/><circle cx="172" cy="178" r="4" fill="#151b26"/><circle cx="260" cy="178" r="6" fill="currentColor"/><path d="M40 190h220M40 190v10M62 190v5M84 190v10M106 190v5M128 190v10M150 190v5M172 190v10M194 190v5M216 190v10M238 190v5M260 190v10" fill="none" stroke="var(--accent)" stroke-width="1.8"/><text x="40" y="219" font-size="15" text-anchor="middle" fill="var(--accent)">0</text><text x="260" y="219" font-size="15" text-anchor="middle" fill="var(--accent)">1 光秒</text><text x="172" y="219" font-size="15" text-anchor="middle" fill="var(--accent)">0.6</text><path d="M172 229v12m0 -6H260m0 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="216" y="260" font-size="15" text-anchor="middle" fill="currentColor">0.4 光秒</text></svg><figcaption>一目盛りは 0.1 光秒。橙の中の黒点がランプ。地上の目盛りではランプも右へ進む。下の線は、光がランプより先に進んだ分だけを示す。</figcaption></figure>
-<div class="eq"><strong>地上で測った、光とランプの間隔</strong><p>発光時の間隔はゼロ。地上の 1 秒後には、光の位置からランプの位置を引いて</p>\[1-0.6=0.4\ \text{光秒}\]<p>毎秒 0.4 光秒ずつ離れる。光そのものは地上の目盛りを毎秒 1 光秒ずつ進む。</p></div>
-<h3>船の人も、光が 0.4 光秒しか進まなかったと報告するか</h3>
-<p>船の前方にも、船と同じ方向に同じ速さで飛ぶ無人の観測機を並べます。船から測ると、どの観測機も決まった位置にとどまります。これなら、船体を何十万 km も長くしなくても、船の目盛りを前方に延ばせます。</p>
-<p>船のランプを船側の位置 0 とします。船側の物差しで 1 光秒先の観測機に、光が通った時刻を記録してもらいます。時計は船と観測機の間であらかじめ同期させ、先ほどと同じ発光の瞬間に船の時計を 0 秒とします。</p>
-<p>もし光の速さが船では毎秒 0.4 光秒なら、1 光秒先までに \(1/0.4=2.5\) 秒かかるはずです。ところが特殊相対論の予測は、<strong>観測機の時計で 1 秒</strong>です。</p>
+<div class="eq"><strong>地上での間隔の増え方</strong><p>地上で発光から 1 秒後の間隔は</p>\[1-0.6=0.4\ \text{光秒}\]<p>です。この計算には、船の時計の読みは一度も出てきません。</p></div>
+<h3>船の時計一台で比べられる二つの予測</h3>
+<p>船の物差しで、ランプから鏡までの距離を 1 光秒に保ちます。この距離は実験の前に決めておきます。光が戻るまでの時間から逆算してしまうと、測りたい速さを先に仮定することになるからです。</p>
+<p><strong>予測 A　日常の速度の足し引きを光にも使う。</strong> 地上で光は行きも帰りも毎秒 1 光秒進むとし、さらに、距離も経過時間も地上と船で共通だと仮定します。行きは鏡が光から逃げるので、間隔は毎秒 0.4 光秒ずつ縮まります。帰りは光とランプが向かい合って進むので、毎秒 1.6 光秒ずつ縮まります。</p>
+<div class="eq"><strong>予測 A の往復時間</strong><p>最初の間隔を、毎秒どれだけ縮まるかで割ります。長さは光秒、時間は秒です。</p>\[\text{行き}=\frac{1}{1-0.6}=2.5\]\[\text{帰り}=\frac{1}{1+0.6}=0.625\]\[\text{往復}=2.5+0.625=3.125\]<p>帰りに短縮できる時間より、行きに余分にかかる時間の方が長くなります。</p></div>
+<p><strong>予測 B　同じ装置を同じ条件で使えば、船でも同じ結果になる。</strong> まず地上に同じ装置を置き、地上の物差しで鏡までを 1 光秒にします。往復は 2 光秒なので、ランプの横の時計で 2 秒です。</p>
+<p>船に乗って装置を見ても、ランプと鏡は互いに静止し、距離も船の物差しで 1 光秒です。船の窓を閉じたとき、地上と違うのは装置全体が外のコースに対して動いていることだけです。等速で進む実験室でも内部の物理法則が同じなら、船の時計も <strong>2 秒</strong>を刻むはずです。これが特殊相対論の予測です。</p>
+<figure class="sr-figure"><svg viewBox="0 0 300 212" role="img" aria-label="船のランプの横で一台の時計を読む。発光はともにゼロ秒。光の帰着は予測Aで3.125秒、予測Bで2秒。遠方の時計は不要。">
+<g font-size="15" fill="currentColor" text-anchor="middle">
+<text x="54" y="18">船の時計</text><text x="251" y="18">鏡</text>
+<circle cx="41" cy="46" r="15" stroke="var(--extra)" stroke-width="2" fill="none"/><path d="M41 35V46L49 50M251 27V66" stroke="var(--extra)" stroke-width="3" fill="none"/>
+<path d="M62 37H249l-10 -5m10 5-10 5M249 55H62l10 -5m-10 5 10 5" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="153" y="78">片道 1 光秒</text>
+<text x="28" y="108">発光</text><text x="248" y="108">帰着</text>
+<path d="M28 118V182" stroke="currentColor" stroke-dasharray="3 3"/>
+<path d="M28 126H268" stroke="currentColor" stroke-width="5" stroke-dasharray="7 3"/><circle cx="268" cy="126" r="5" fill="currentColor"/>
+<text x="183" y="149">A　3.125 秒</text>
+<path d="M28 169H181.6" stroke="var(--extra)" stroke-width="5"/><circle cx="181.6" cy="169" r="5" fill="var(--extra)"/>
+<text x="135" y="195" fill="var(--extra)">B　2 秒</text><text x="28" y="195">0 秒</text></g></svg><figcaption>上は船に固定した装置。下は発光から帰着までに船の時計が刻む時間を同じ縮尺で示したものです。どちらの予測も、出発と到着を同じ時計で判定できます。</figcaption></figure><p>実際に実験室の速度や向きの影響を調べた精密実験では、測定精度の範囲で予測 B と整合する結果が得られています。章末の実験コラムで、何を比べたのかを説明します。</p>
+<h3>予測 B の出発点となる二つの原理</h3>
+<p>重力の影響を無視し、地上も船も加速や回転をしないとします。外から力を受けない小球が、静止したままか、同じ速度で直進し続ける座標系を<strong>慣性系</strong>と呼びます。地上と船はどちらもこの条件を満たすとします。</p>
+<div class="eq"><strong>特殊相対性原理</strong><p>どの慣性系でも物理法則は同じ形で成り立つ。地上と船で同じ装置を同じ条件で動かせば、装置全体の等速運動だけで内部の実験結果が変わることはない。</p></div>
+<div class="eq"><strong>光速度不変の原理</strong><p>各慣性系で、その系の物差しと第1章の方法で同期した時計を使うと、真空の光速 \(c\) は光源の運動によらず同じ。</p>\[c=299\,792\,458\ \mathrm{m/s}\]</div>
+<p>この二つから、光源が船に固定されていても、外から光が飛んできても、船で測る真空の光速が同じと分かります。</p>
+<h3>往復 2 秒から、片道 1 秒へ</h3>
+<p>船の時計で 0 秒に発光し、2 秒に戻ったとします。ここまでで船の時計が直接示したのは二つの時刻だけです。遠くの鏡で反射した瞬間に、鏡の横の時計が何秒を示すかは、まだ決めていません。</p>
+<div class="eq"><strong>アインシュタインの時計同期</strong><p>船と鏡の間で、行きと帰りに等しい時間を割り当てます。鏡の時計を、反射の瞬間に次の時刻を示すよう合わせます。</p>\[\frac{0+2}{2}=1\ \text{秒}\]<p>鏡の時計だけを 0.2 秒進めると表示は 1.2 秒になります。船の時計で測る往復時間は 2 秒のままです。</p></div>
 <figure class="sr-figure"><svg viewBox="0 0 300 270" role="img" aria-label="船の時計で1秒後、ランプは0、光は1光秒の位置。間隔は1光秒。"><text x="150" y="19" font-size="15" text-anchor="middle" fill="var(--extra)">船と一緒に動く目盛り</text><text x="12" y="46" font-size="15" text-anchor="start" fill="currentColor">0 秒</text><text x="143" y="46" font-size="15" text-anchor="middle" fill="currentColor">ランプから光を出す</text><path d="M40 75h220M40 75v10M62 75v5M84 75v10M106 75v5M128 75v10M150 75v5M172 75v10M194 75v5M216 75v10M238 75v5M260 75v10" fill="none" stroke="var(--extra)" stroke-width="1.8"/><path d="M23 58h22l13 8-13 8h-22z" fill="var(--extra)"/><circle cx="40" cy="66" r="4" fill="#151b26"/><path d="M60 66H140l-9 -5m9 5-9 5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="40" y="104" font-size="15" text-anchor="middle" fill="var(--extra)">0</text><text x="260" y="104" font-size="15" text-anchor="middle" fill="var(--extra)">1 光秒</text><text x="12" y="134" font-size="15" text-anchor="start" fill="currentColor">1 秒後</text><text x="40" y="159" font-size="15" text-anchor="middle" fill="var(--extra)">ランプ</text><text x="260" y="159" font-size="15" text-anchor="middle" fill="currentColor">光</text><path d="M23 170h22l13 8-13 8h-22z" fill="var(--extra)"/><circle cx="40" cy="178" r="4" fill="#151b26"/><circle cx="260" cy="178" r="6" fill="currentColor"/><path d="M40 190h220M40 190v10M62 190v5M84 190v10M106 190v5M128 190v10M150 190v5M172 190v10M194 190v5M216 190v10M238 190v5M260 190v10" fill="none" stroke="var(--extra)" stroke-width="1.8"/><text x="40" y="219" font-size="15" text-anchor="middle" fill="var(--extra)">0</text><text x="260" y="219" font-size="15" text-anchor="middle" fill="var(--extra)">1 光秒</text><path d="M40 229v12m0 -6H260m0 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="150" y="260" font-size="15" text-anchor="middle" fill="currentColor">1 光秒</text><path d="M250 169h20v18h-20Z" stroke="var(--extra)" stroke-width="2" fill="none"/><text x="204" y="159" font-size="15" fill="var(--extra)" text-anchor="middle">観測機</text><path d="M225 162L249 173" stroke="var(--extra)" fill="none"/></svg><figcaption>一目盛りは 0.1 光秒。橙の中の黒点がランプ。船の目盛りではランプの位置はずっと 0。下の線は光が進んだ距離。右端の観測機に光が届いた。</figcaption></figure>
-<div class="eq"><strong>船で測った光の速さ</strong><p>船の目盛りで測った距離を、船と観測機の時計で測った通過時刻の差で割る。</p>\[\frac{1\ \text{光秒}}{(1-0)\ \text{秒}}=1\ \text{光秒/秒}\]<p>光を追いかけても、船で測る光の速さは光速のままです。</p></div>
-<h3>なぜ船の側で 1 秒と言えるのか</h3>
-<p>ここで「1 秒」という予測の根拠をはっきりさせましょう。地上の引き算だけでは、船の時計の読みは決まりません。特殊相対論は、次の二つを実験に支えられた出発点として採用します。</p>
-<p>まず船内で、力のつり合った小球をそっと手放します。手を離したときに船に対して静止していれば、その場にとどまり、初めに速度を与えれば一定の速さで直進します。このように、合力がゼロの物体が一定の速度を保つ座標系を<strong>慣性系</strong>と呼びます。今回の地上と船はどちらも慣性系です。</p>
-<div class="eq"><strong>特殊相対性原理</strong><p>どの慣性系でも物理法則は同じ形で成り立つ。船内で完結する実験だけで、船が宇宙の中で絶対に静止しているかどうかは判定できない。</p></div>
-<p>この原理だけでは、光がどれほど速く進むかまでは決まりません。そこで、光についてもう一つの原理を使います。</p>
-<div class="eq"><strong>光速度不変の原理</strong><p>真空の光速を \(c\) と書く。どの慣性系でも、その系の物差しと、その系で同期した時計を使うと、真空の光の速さは光源の運動によらず同じ。</p>\[c=299\,792\,458\ \mathrm{m/s}\]<p>船のランプから出た光にも、地上のランプから来た光にも使える。</p></div>
-<p>観測機に鏡を付けて船に光を返すとしましょう。船に対して鏡は静止しているので、光の道のりは行きも帰りも 1 光秒。光速度不変の原理を使えば、船の手元の時計で往復 2 秒です。第1章の同期の約束で、その中点の 1 秒を鏡での反射時刻とします。片道の記録だけで、時計の合わせ方とは独立に原理を証明したわけではありません。</p>
-<h3>最初の引き算は、どこまで使えるか</h3>
-<p>たとえば、光とランプが地上で 1 光秒離れるまでの時間を知りたいなら、先ほどの 2.5 秒が正解です。毎秒 0.4 光秒ずつ間隔が広がるからです。<strong>地上の物差しで測ってランプから 1 光秒先の場所</strong>に、船側の物差しで 1 光秒先に置いた観測機がいるとは限りません。</p>
-<div class="eq"><strong>二つの「1 秒後」を区別する</strong><p>地上の時計で 1 秒後、地上の目盛りで光はランプの 0.4 光秒先。船側の時計で 1 秒後、船側の目盛りで光はランプの 1 光秒先。</p><p>発光は共通でも、二つの図の「1 秒後」は、光の通り道の別々の出来事を指す。</p></div><p><a href="#special-relativity/lorentz">第6章では、地上の記録を船の記録に換算して、この違いを数値で確かめます。</a></p>
-<p>地上の全時計が 1 秒を示したとき、そばを通る船側の時計も一斉に同じ時刻を示すでしょうか。<a href="#special-relativity/clocks">第3章では、離れた二台の時計を光で止めて調べます。</a></p>
-<div class="sr-test"><h3>自分で確かめる</h3><p>船速だけを地上で光速の 8 割に変えます。地上で光とランプが 1 光秒離れるまで何秒？　船の 1 光秒先の観測機が光を捉えるのは、船側で何秒後？</p><details><summary>答えと考え方</summary><p>地上では毎秒 \(1-0.8=0.2\) 光秒ずつ離れるので、\(1/0.2=5\) 秒です。船側では観測機までの距離も真空の光速も変わらないので、やはり 1 秒です。5 秒と 1 秒は、終点に選んだ出来事が違うので、時計の進み方の比には使えません。</p></details></div>
-<p class="source">参考資料　<a href="https://openstax.org/books/university-physics-volume-3/pages/5-1-invariance-of-physical-laws">OpenStax 大学物理 III §5.1</a></p>
+<p>したがって、船で測る光の速さは、1 光秒を 1 秒で割った毎秒 1 光秒です。時計を合わせるときと同じ光を使って片道 1 秒を得ても、それだけでは原理の独立した検証にはなりません。</p>
+<div class="eq"><strong>地上の 0.4 と船の 1 が両立する理由</strong><p>地上で光とランプの間隔が毎秒 0.4 光秒広がるのは正しい。予測 A で付け加えた「地上と船で距離も時間も共通」という仮定が成り立ちません。</p></div>
+<p><a href="#special-relativity/clocks">第3章では離れた時計が同時に止まるか</a>を調べます。<a href="#special-relativity/lorentz">第6章で同じ光を計算し直す</a>と、地上で光が鏡に届くのは発光の 2 秒後で、船側の時計では 1 秒後だと分かります。</p>
+<h3>実験コラム　実験室の速度が変わったときの検証</h3>
+<p>高速船の例は思考実験です。地上で小さな差を見つける工夫を一つ紹介します。</p>
+<p>例えば、向かい合う鏡の間で光が一往復するたびに波の山が次の山と重なると、波が強め合います。こうした装置を<strong>共振器</strong>といいます。往復にかかる時間が延びると、同じ数の波が一往復に収まるために必要な振動数（毎秒の振動回数）は下がります。そこで、時計で短い時間を直接測る代わりに、振動数の変化を調べられます。</p>
+<p>2003 年、Wolf らは、光と同じ電磁波の一種で、サファイアの中を巡るマイクロ波を使った発振器の振動数を、水素原子を基準にした別の装置の振動数と比べました。地球の運動に伴って、実験室の向きや速度が変わると、二つの振動数の比に決まったパターンの変化が現れるかを調べたのです。</p>
+<div class="eq"><strong>実験の判定と限界</strong><p>調べた範囲では、向きや速度に応じた相対論からの有意なずれは見つかりませんでした。こうした結果が予測 B を支持します。光速の 6 割の船で 2 秒を実測したわけではなく、あらゆる条件でずれがゼロだと証明したわけでもありません。</p></div>
+<p class="source">実験の原論文　<a href="https://doi.org/10.1103/PhysRevLett.90.060402">Wolf ほか（2003）マイクロ波共振器による検証</a></p>
+<div class="sr-test"><h3>自分で確かめる</h3><p>船で測る鏡までの距離を半分にします。船の時計で 0 秒に発光したら、特殊相対論では何秒に戻る？　反射時刻の表示を決めるには、さらに何が必要？</p><details><summary>答えと考え方</summary><p>片道 0.5 光秒、往復 1 光秒なので、船の時計では 1 秒に戻ります。鏡での反射時刻には時計を合わせる規則が必要です。行きと帰りに等しい時間を割り当てると 0.5 秒です。</p></details></div>
+<p class="source">原理と時計同期　<a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Einstein（1905）「運動物体の電気力学について」英訳 第1・2節</a></p>
 <nav class="chapter-navigation" aria-label="前後の章"><a href="#special-relativity/event"><small>前の章</small>1　光の遅れを引く</a><a href="#special-relativity/clocks"><small>次の章</small>3　同時の意味</a></nav></section>
 
 <section class="chapter" id="special-relativity/clocks">
