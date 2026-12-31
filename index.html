@@ -1400,6 +1400,24 @@ html:has(body.portable) {
 <figure class="sr-figure"><svg viewBox="0 0 300 148" role="img" aria-label="同一台時計の送信4と帰着8の中点は6。反射器までの距離は光が2マイクロ秒に進む600 m。"><g transform="translate(0 0)"><text x="10" y="16" text-anchor="start" fill="var(--accent)" font-size="14">手元の時計（μs）</text><path d="M30 41H270" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="30" cy="41" r="4" fill="var(--accent)"/><text x="30" y="62" text-anchor="middle" fill="var(--accent)" font-size="14">4</text><circle cx="150" cy="41" r="4" fill="var(--accent)"/><text x="150" y="62" text-anchor="middle" fill="var(--accent)" font-size="14">6</text><circle cx="270" cy="41" r="4" fill="var(--accent)"/><text x="270" y="62" text-anchor="middle" fill="var(--accent)" font-size="14">8</text></g><text x="29" y="86" text-anchor="middle" fill="currentColor" font-size="14">送信</text><text x="150" y="86" text-anchor="middle" fill="currentColor" font-size="14">反射</text><text x="268" y="86" text-anchor="middle" fill="currentColor" font-size="14">帰着</text><path d="M30 121L150 121M142.90 117.31L150 121 142.90 124.69" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="90.0" y="112" text-anchor="middle" fill="currentColor" font-size="14">2 μs</text><path d="M150 121L270 121M262.90 117.31L270 121 262.90 124.69" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="210.0" y="112" text-anchor="middle" fill="currentColor" font-size="14">2 μs</text><text x="150" y="144" text-anchor="middle" fill="currentColor" font-size="14">片道は 600 m</text></svg><figcaption>時刻の目盛を横に取った。真ん中の 6 は反射器に割り当てる時刻。実際に手元で読んだ値は両端だけ。</figcaption></figure>
 <p>行きと帰りに同じ時間を割り当てます。B の時計も A と同じ速さで進むなら、反射の瞬間に 6 μs を示すように合わせればよいのです。これをアインシュタインの時計同期といいます。片道の速さを独立に二回測ったわけではありません。</p>
 <div class="eq"><strong>一つの時計から反射の時刻と距離を求める</strong><p>送信時刻を \(s\)、帰着時刻を \(r\)（ともに秒）とする。反射時刻は中点、距離は片道の時間と光速の積。\[\text{反射時刻}=\frac{s+r}{2}\]\[\text{距離}=c\frac{r-s}{2}\]この例では 2 μs 分の約 600 m。第5章では同じ方法を船の上で使う。</p></div>
+<h3>時計を合わせることと、光の速さを検証すること</h3>
+<p>反射の瞬間に B の時計が本当は何時を示すべきか、先に知っている必要はありません。まず B の時計を隠してください。A の時計だけで、送信が 4 μs、帰着が 8 μs、往復に 4 μs かかったことは分かります。ここから行きと帰りの内訳はまだ分かりません。</p>
+<figure class="sr-figure"><svg viewBox="0 0 300 185" role="img" aria-label="Aの送信4、帰着8は固定。Bの表示だけを6から6.5に進めると、読みの差は行き2から2.5、帰り2から1.5に変わる。単位はマイクロ秒。">
+<g text-anchor="middle" font-size="15" fill="currentColor"><text x="150" y="18">時計の表示の差（μs）</text>
+<text x="30" y="44">A 発</text><text x="150" y="44" fill="var(--accent)">B 6</text><text x="270" y="44">A 着</text>
+<path d="M30 54V157M270 54V157" stroke="currentColor" stroke-dasharray="3 3"/>
+<path d="M30 63H150M30 134H180" stroke="var(--accent)" stroke-width="5"/>
+<path d="M150 63H270M180 134H270" stroke="currentColor" stroke-width="4" stroke-dasharray="5 3"/>
+<path d="M150 53V73M180 124V144" stroke="var(--accent)" stroke-width="2"/>
+<text x="90" y="88">行き 2</text><text x="210" y="88">帰り 2</text>
+<text x="180" y="117" fill="var(--accent)">B 6.5</text>
+<text x="105" y="158">行き 2.5</text><text x="225" y="158">帰り 1.5</text>
+<text x="30" y="179">4</text><text x="150" y="179">往復はどちらも 4</text><text x="270" y="179">8</text></g></svg>
+<figcaption>同じ反射に対し、B の時計の表示だけを 0.5 μs 進めた場合を下に示します。中央の印は B の時計の読みです。鏡の位置や光の動きは変えていません。</figcaption></figure>
+<div class="eq"><strong>同期で決めること</strong><p>この教材では、互いに静止した時計の間で、行きと帰りの時間を等しくする上段を使います。そう合わせた時計で同じ光の行きと帰りが等しいと確かめても、光の性質を独立に証明したことにはなりません。</p></div>
+<p>一方、<strong>いったん合わせた時計が、合わせ直さなくてもその関係を保つか</strong>は試せます。例えば同じ装置で A の送信が 14 μs、帰着が 18 μs なら、B の反射時刻は 16 μs のはずです。違っていれば、時計の進み方や、鏡の位置、反射の遅れなど、前提を点検します。</p>
+<p>これで合わせたのは、試験路に固定した時計同士です。横を走る船の時計まで同じ時刻を示すとは仮定していません。<a href="#special-relativity/principles">次章では、遠くの時計を使わずに検証できる予測</a>を比べます。</p>
+<p class="source">時計の同期の定義　<a href="https://www.fourmilab.ch/etexts/einstein/specrel/www/">Einstein（1905）第1節</a></p>
 <div class="sr-test"><h3>自分で確かめる</h3><p>静止した鏡を交換すると、送信時刻は同じで帰着だけが 2 ns 遅れました。距離と反射時刻はどう変わる？</p><details><summary>答えと考え方</summary><p>1 ns（ナノ秒）は 10 億分の 1 秒。往復の増分の半分が 1 ns なので、距離は約 30 cm 増え、反射も 1 ns 後になります。鏡自身の応答に遅れがあれば、この結論は変わります。</p></details></div>
 <p class="source">参考資料　<a href="https://openstax.org/books/university-physics-volume-3/pages/5-2-relativity-of-simultaneity">OpenStax 大学物理 III §5.2</a></p>
 <nav class="chapter-navigation" aria-label="前後の章"><a href="#special-relativity/principles"><small>次の章</small>2　光を追う船で測る</a></nav></section>
