@@ -609,6 +609,144 @@ html:has(body.portable) {
   .reader-pages { padding: 0; }
 }
 
+.notes-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .7rem;
+  margin-block: 0 1.4rem;
+}
+.notes-index a {
+  display: grid;
+  gap: .25rem;
+  align-content: start;
+  padding: .78rem .9rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  text-decoration: none;
+}
+.notes-index a:hover { border-color: var(--accent); background: var(--hover); }
+.notes-index small, .note-topic { color: var(--accent); font-size: .8rem; }
+.chapter > .note-topic { margin: 0 0 .4rem; }
+.note-intro { font-size: 1.04rem; }
+.note-reference { font-size: .86rem; color: var(--muted); }
+.note-figure {
+  --note-mark: #4da4ed;
+  --note-edge: #8496ad;
+  margin: 1.05rem 0;
+  padding: clamp(.45rem, 2.3vw, .9rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--equation);
+}
+.note-figure figcaption { margin-top: .55rem; }
+.note-pair, .note-drop-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.note-drop-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.note-panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: clamp(.35rem, 2vw, .7rem);
+  text-align: center;
+  font-size: .88rem;
+}
+.note-panel p { margin: .35rem 0 0; line-height: 1.5; }
+.note-contact { display: grid; justify-items: center; gap: .25rem; margin: .7rem 0 .4rem; }
+.note-transfer { width: .65rem; height: 2rem; background: var(--note-mark); clip-path: polygon(25% 0,75% 0,75% 66%,100% 66%,50% 100%,0 66%,25% 66%); }
+.note-transfer-wide { width: 2.15rem; }
+.note-slab { width: min(100%, 6.4rem); border: 1px solid var(--note-edge); padding: .1rem; color: #0d2037; border-radius: .23rem; }
+.note-metal { background: linear-gradient(115deg, #b3bfc9, #e0e9f3 45%, #a4b2c4); }
+.note-wood { background: repeating-linear-gradient(3deg, #e4be93 0 6px, #d5aa7a 7px 8px); }
+.note-bottle {
+  width: 3.3rem;
+  height: 4.6rem;
+  margin: 1rem auto .3rem;
+  position: relative;
+  border: 2px solid var(--note-edge);
+  border-radius: .6rem .6rem .4rem .4rem;
+  background: linear-gradient(transparent 37%, #4da4ed65 37%);
+}
+.note-bottle::before {
+  content: "";
+  position: absolute;
+  width: 1.2rem;
+  height: .55rem;
+  background: var(--note-edge);
+  top: -.65rem;
+  left: calc(50% - .6rem);
+  border-radius: .12rem;
+}
+.note-bottle-open::before { background: transparent; border: 1px solid var(--note-edge); border-top: 0; }
+.note-bottle i { position: absolute; right: -.23rem; bottom: 26%; width: .35rem; height: .35rem; border-radius: 50%; background: var(--note-mark); }
+.note-bottle-open i::after {
+  content: "";
+  position: absolute;
+  inset: 1px auto auto 2px;
+  width: clamp(.75rem, 5vw, 2.4rem);
+  height: .9rem;
+  border-top: .18rem solid var(--note-mark);
+  border-radius: 0 100% 0 0;
+  transform: rotate(12deg);
+  transform-origin: left;
+}
+.note-optics { display: flex; justify-content: center; gap: .18rem; margin: .75rem 0; }
+.note-optics i { width: min(1.5rem, 22%); aspect-ratio: 1; display: grid; place-items: center; font-style: normal; border: 1px solid var(--note-edge); border-radius: .2rem; }
+.note-filter { background: var(--equation); }
+.note-film { background: #d4a457; color: #192235; }
+.note-dark-result { background: #111620; }
+.note-color-result { background: linear-gradient(135deg,#70b4ed,#dca9f8 48%,#f4c06a); }
+.note-sky { height: 5.8rem; margin-top: .65rem; position: relative; overflow: hidden; background: #142442; border-radius: .25rem; }
+.note-sky i { position: absolute; top: .7rem; left: calc(50% - .82rem); width: 1.64rem; height: 1.64rem; border-radius: 50%; background: #ffe9bb; }
+.note-sky-low i { top: 2.2rem; }
+.note-sky b { position: absolute; bottom: 0; left: 0; width: 100%; height: 38%; background: #242e46; clip-path: polygon(0 40%,16% 40%,16% 0,29% 0,29% 62%,65% 62%,65% 30%,82% 30%,82% 52%,100% 52%,100% 100%,0 100%); }
+.note-definitions { display: grid; gap: .42rem; }
+.note-definitions div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .55rem; padding: .45rem .65rem; border-inline-start: 2px solid var(--accent-rule); background: var(--equation); }
+.note-definitions dt { font-weight: 700; }
+.note-definitions dd { margin: 0; }
+.note-relay { display: grid; gap: .15rem; text-align: center; font-size: .85rem; }
+.note-relay-space { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: .2rem; }
+.note-relay-radio, .note-relay-ground { display: flex; justify-content: space-between; gap: .4rem; }
+.note-relay-radio > span, .note-relay-ground > span { width: 30%; }
+.note-relay-space span, .note-relay-ground span { border: 1px solid var(--line); border-radius: .25rem; background: var(--surface); padding: .3rem .1rem; }
+.note-relay-space i, .note-relay-radio { color: var(--accent); font-style: normal; }
+.note-balance { display: grid; grid-template-columns: 1fr 1fr auto 1fr; gap: .25rem; align-items: center; text-align: center; font-size: .84rem; }
+.note-balance span { background: var(--surface); padding: .4rem .2rem; border-radius: .25rem; border: 1px solid var(--line); }
+.note-balance .note-balance-out { border-color: var(--accent-rule); color: var(--accent); }
+.note-balance i { font-style: normal; }
+.note-loop { display: flex; justify-content: space-between; align-items: center; gap: .15rem; width: 87%; border: 2px solid var(--note-mark); border-radius: .3rem; min-height: 2.5rem; margin: .6rem auto; font-size: .76rem; }
+.note-loop-wide { width: 100%; min-height: 3.45rem; border-style: dashed; }
+.note-loop span { background: var(--surface); padding: .05rem; overflow-wrap: anywhere; }
+.note-dose { display: flex; align-items: end; height: 4rem; margin: .55rem auto; border-inline-start: 1px solid var(--note-edge); border-bottom: 1px solid var(--note-edge); }
+.note-dose span { border: 1px solid var(--note-mark); background: #4da4ed65; }
+.note-dose .note-dose-a { width: 46%; height: 86%; }
+.note-dose .note-dose-b { width: 92%; height: 43%; }
+.note-pipe {
+  height: .9rem;
+  margin: 1rem .3rem 1.3rem;
+  border: solid 1px var(--note-edge);
+  border-radius: 1rem;
+  background: linear-gradient(#c0d2e4,#5c89a8);
+  position: relative;
+}
+.note-pipe::before { content: ""; position: absolute; left: 50%; top: -.3rem; width: .8rem; height: 1.4rem; border: 1px solid #8496ad; border-radius: .2rem; background: #9eb2c5; }
+.note-pipe-wet::after { content: ""; position: absolute; top: 100%; left: 35%; width: .35rem; height: .35rem; border-radius: 50%; background: var(--note-mark); box-shadow: .8rem .35rem var(--note-mark), 1.65rem .13rem var(--note-mark); }
+.note-jet { height: 5.9rem; position: relative; margin: .55rem auto .3rem; width: 2.3rem; }
+.note-jet i { position: absolute; inset: 0 0 auto; border-inline: .8rem solid var(--note-edge); height: .5rem; }
+.note-jet b, .note-jet em { position: absolute; display: block; background: var(--note-mark); left: 50%; transform: translateX(-50%); }
+.note-jet b { top: 49%; width: 1.1rem; height: 1.15rem; border-radius: 50%; }
+.jet-thread em { top: .42rem; height: 3.05rem; width: .23rem; clip-path: polygon(8% 0,92% 0,90% 38%,66% 48%,93% 65%,100% 100%,0 100%,15% 65%,38% 48%,13% 38%); }
+.jet-broken b { top: 62%; }
+.jet-broken em, .jet-flight em { top: 42%; width: .45rem; height: .47rem; border-radius: 50%; }
+.jet-flight b { top: 77%; }
+.jet-flight em { top: 55%; }
+@media (max-width: 420px) {
+  .note-definitions div { grid-template-columns: 1fr; gap: 0; }
+  .note-loop { font-size: .68rem; }
+  .note-drop-frames .note-panel { font-size: .79rem; }
+}
+
 </style>
 </head>
 <body class="portable">
@@ -619,6 +757,7 @@ html:has(body.portable) {
       <a href="#cosmology" data-subject="physics" aria-current="page">物理</a>
       <a href="#linear-algebra" data-subject="math">数学</a>
       <a href="#chemistry" data-subject="chemistry">化学</a>
+      <a href="#science-notes" data-subject="notes">雑学</a>
     </nav>
     <button class="reader-theme-toggle" id="reader-theme-toggle" type="button" aria-label="ライトモード" aria-pressed="false" title="ダーク・ライトを切り替える" hidden>
       <span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀︎</span><span class="theme-label" aria-hidden="true">ライト</span>
@@ -626,7 +765,7 @@ html:has(body.portable) {
   </div>
   <div id="mobile-navigation" class="mobile-navigation">
     <label>分野<select id="book-select"></select></label>
-    <label>章<select id="chapter-select"></select></label>
+    <label><span data-reader-item-label>章</span><select id="chapter-select"></select></label>
   </div>
 </header>
 <main class="reader-shell">
@@ -655,9 +794,10 @@ html:has(body.portable) {
 <a href="#complex-analysis" data-book-link="complex-analysis" data-category="math" hidden>複素解析と物理への応用</a>
 <a href="#differential-geometry" data-book-link="differential-geometry" data-category="math" hidden>微分幾何と時空</a>
 <a href="#partial-differential-equations" data-book-link="partial-differential-equations" data-category="math" hidden>偏微分方程式と境界値問題</a>
+<a href="#science-notes" data-book-link="science-notes" data-category="notes" hidden>科学の雑学</a>
     </nav>
     <nav class="reader-chapters" aria-label="章">
-      <h2>章</h2>
+      <h2 data-reader-item-label>章</h2>
       <ol data-book-toc="cosmology"><li><a href="#cosmology/map">必要な知識の体系図</a></li><li><a href="#cosmology/density">第1章 膨張と密度</a></li><li><a href="#cosmology/redshift">2　膨張をどう測るか</a></li><li><a href="#cosmology/friedmann">3　膨張の速さ・宇宙の年齢</a></li><li><a href="#cosmology/distance">4　光で測る宇宙の距離</a></li><li><a href="#cosmology/early">5　初期宇宙・古い放射・元素</a></li><li><a href="#cosmology/growth">6　密度のむら・銀河・暗黒物質</a></li><li><a href="#cosmology/tests">7　標準のものさし・加速膨張・検証</a></li><li><a href="#cosmology/check">8　モデルを計算して確かめる</a></li></ol>
 <ol data-book-toc="electromagnetism" hidden><li><a href="#electromagnetism/route">全体像</a></li><li><a href="#electromagnetism/field">1　電荷・電場・電位</a></li><li><a href="#electromagnetism/gauss">2　ガウスの法則と境界</a></li><li><a href="#electromagnetism/devices">3　導体と誘電体</a></li><li><a href="#electromagnetism/current">4　電流とRC回路</a></li><li><a href="#electromagnetism/magnet">5　磁場と磁性</a></li><li><a href="#electromagnetism/induction">6　誘導と交流</a></li><li><a href="#electromagnetism/maxwell">7　マクスウェル方程式</a></li><li><a href="#electromagnetism/wave">8　電磁波とエネルギー</a></li><li><a href="#electromagnetism/engineering">9　反射・偏光・導波</a></li><li><a href="#electromagnetism/radiation">10　ポテンシャルと放射</a></li><li><a href="#electromagnetism/relativity">11　相対論との接点</a></li><li><a href="#electromagnetism/boundary-worked">12　静電場の境界値問題</a></li><li><a href="#electromagnetism/wave-media-worked">13　斜め反射・導波・境界の計算</a></li><li><a href="#electromagnetism/retarded-worked">14　遅延場・加速電荷の放射</a></li><li><a href="#electromagnetism/transmission-worked">15　同軸線と信号波形</a></li><li><a href="#electromagnetism/exercises">演習・到達点</a></li></ol>
 <ol data-book-toc="special-relativity" hidden><li><a href="#special-relativity/event">出来事と光</a></li><li><a href="#special-relativity/lorentz">ローレンツ変換</a></li><li><a href="#special-relativity/clocks">同時・時計・物差し</a></li><li><a href="#special-relativity/velocity">速度・エネルギー</a></li><li><a href="#special-relativity/light">光の周波数</a></li><li><a href="#special-relativity/fields">電場と磁場</a></li><li><a href="#special-relativity/invariants-worked">7　衝突・電流の不変量</a></li><li><a href="#special-relativity/practice">数値演習</a></li></ol>
@@ -680,6 +820,7 @@ html:has(body.portable) {
 <ol data-book-toc="complex-analysis" hidden><li><a href="#complex-analysis/plane">1　複素平面と回転</a></li><li><a href="#complex-analysis/analytic">2　複素微分と正則性</a></li><li><a href="#complex-analysis/contour">3　複素積分とコーシー</a></li><li><a href="#complex-analysis/series">4　級数・特異点・分枝</a></li><li><a href="#complex-analysis/residue">5　留数と実積分</a></li><li><a href="#complex-analysis/engineering">6　極と時間応答・等角写像</a></li><li><a href="#complex-analysis/check">7　確認問題</a></li></ol>
 <ol data-book-toc="differential-geometry" hidden><li><a href="#differential-geometry/charts">1　座標と接空間</a></li><li><a href="#differential-geometry/metric">2　余接・計量・面積</a></li><li><a href="#differential-geometry/induced-metric">実例　球面の誘導計量</a></li><li><a href="#differential-geometry/connection">3　共変微分</a></li><li><a href="#differential-geometry/geodesics">4　測地線と平行移動</a></li><li><a href="#differential-geometry/curvature">5　曲率を手計算</a></li><li><a href="#differential-geometry/forms">6　微分形式とStokes</a></li><li><a href="#differential-geometry/relativity-bridge">7　時空と観測量</a></li><li><a href="#differential-geometry/geometry-practice">8　確認問題</a></li></ol>
 <ol data-book-toc="partial-differential-equations" hidden><li><a href="#partial-differential-equations/characteristics">1　移流と特性曲線</a></li><li><a href="#partial-differential-equations/types">2　方程式の型と条件</a></li><li><a href="#partial-differential-equations/eigenmodes">3　混合境界の固有モード</a></li><li><a href="#partial-differential-equations/green">4　グリーン関数と点源</a></li><li><a href="#partial-differential-equations/heat-kernel">5　拡散核と鏡像</a></li><li><a href="#partial-differential-equations/finite-difference">6　差分法と安定性</a></li><li><a href="#partial-differential-equations/finite-element">7　弱形式と有限要素法</a></li><li><a href="#partial-differential-equations/pde-practice">8　計算の確認</a></li></ol>
+<ol data-book-toc="science-notes" hidden><li><a href="#science-notes/touch">常温の金属が冷たい</a></li><li><a href="#science-notes/bottle">穴の開いたボトル</a></li><li><a href="#science-notes/tape">透明なテープの色</a></li><li><a href="#science-notes/moon">地平線の大きな月</a></li><li><a href="#science-notes/satellites">人工衛星とレーザー通信</a></li><li><a href="#science-notes/heat-pump">電気の3倍の熱</a></li><li><a href="#science-notes/decoupling">数mmの配線と電源</a></li><li><a href="#science-notes/uv-dose">LED-UVの強さと照射量</a></li><li><a href="#science-notes/dew">チラー配管の結露</a></li><li><a href="#science-notes/inkjet">インク滴のサテライト</a></li></ol>
     </nav>
   </aside>
   <div class="reader-pages">
@@ -3498,6 +3639,231 @@ for steps in (10, 20, 40, 80):
 <figure class="concept-figure explainer-figure"><figcaption><strong>同じ熱方程式で棒の端だけを変える</strong><span>材料も棒の長さも同じにして、熱の出入りを変えます。</span></figcaption><ul class="concept-diagram concept-compare"><li><strong>温度固定の端</strong><span>端で温度差ゼロ</span></li><li><strong>断熱の端</strong><span>端で温度の空間微分がゼロ</span></li></ul></figure>
 <nav class="chapter-navigation" aria-label="前後の章"><a href="#partial-differential-equations/finite-element"><small>前の章</small>7　弱形式と有限要素法</a></nav></section>
 <nav class="next" aria-label="関連する教材"><a href="#calculus-and-equations">微積分・微分方程式</a><a href="#fluid-mechanics">流体力学</a><a href="#electromagnetism">電磁気学</a><a href="#numerical-methods">数値計算</a></nav></article>
+<article class="reader-book" data-book-page="science-notes" hidden><header class="hero"><p class="label">雑学</p><h1>科学の雑学</h1><p>家で見つかる現象から、衛星時計や産業用プリンターまで。何が起きたか、どう見分けるかを一つずつ読み解く。</p></header><nav class="notes-index" aria-label="雑学の記事一覧">
+<a href="#science-notes/touch"><small>生活</small><strong>同じ20 ℃なのに、なぜ金属だけ冷たい？</strong></a>
+<a href="#science-notes/bottle"><small>実験</small><strong>穴を塞がず、水の流れを止める</strong></a>
+<a href="#science-notes/tape"><small>実験</small><strong>透明なテープから色を取り出す</strong></a>
+<a href="#science-notes/moon"><small>宇宙・観察</small><strong>地平線の月を写真で測ると</strong></a>
+<a href="#science-notes/satellites"><small>宇宙・最近の技術</small><strong>なぜ人工衛星を何十機もまとめて打ち上げる？</strong></a>
+<a href="#science-notes/heat-pump"><small>生活・技術</small><strong>電気1 kWhで、部屋に熱3 kWh</strong></a>
+<a href="#science-notes/decoupling"><small>産業用プリンター・回路</small><strong>同じコンデンサーでも置き場所で効きが変わる</strong></a>
+<a href="#science-notes/uv-dose"><small>産業用プリンター・硬化</small><strong>明るさだけではLED-UVの照射量は決まらない</strong></a>
+<a href="#science-notes/dew"><small>産業用プリンター・冷却</small><strong>漏れていない冷却配管がぬれる</strong></a>
+<a href="#science-notes/inkjet"><small>産業用プリンター・吐出</small><strong>一発の吐出で小さな追走滴が生まれる</strong></a>
+</nav>
+
+<section class="chapter" id="science-notes/touch">
+<p class="note-topic">生活 · 熱</p>
+<h2>同じ20 ℃でも、金属はなぜ冷たい？</h2>
+<p class="note-intro">室内に置いた金属のスプーンと厚い木のまな板。どちらも室温に落ち着いていても、触れた瞬間の冷たさは違います。指の皮膚が冷える速さを比べると、その違いを説明できます。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>室温に置いた金属</strong><div class="note-contact"><span>指の皮膚</span><span class="note-transfer note-transfer-wide" aria-hidden="true"></span><span class="note-slab note-metal">金属</span></div><p>接触直後は、皮膚から熱が速く移る。</p></div>
+  <div class="note-panel"><strong>同じ室温の木</strong><div class="note-contact"><span>指の皮膚</span><span class="note-transfer" aria-hidden="true"></span><span class="note-slab note-wood">木</span></div><p>皮膚から熱がゆっくり移る。</p></div>
+</div>
+<figcaption>矢印は指から材料へ移る熱。幅は熱の移りやすさを示す模式図で、実測値ではありません。</figcaption>
+</figure>
+<h3>接触面のすぐ奥で、熱はどう動くか</h3>
+<p>触れる前の指が材料より温かいと、熱は指から材料へ移ります。金属では接触面に入った熱が奥へ伝わりやすく、指の近くに熱がたまりにくいので、指から熱が流れ続けます。木では指に近い部分の温度が先に上がり、指と接触面の温度差が早く縮まります。人がさわって感じる冷たさについて、材質の物性と官能評価を比較した研究があります。</p>
+<p>熱の受け渡しを短時間で比較するときは<strong>熱浸透率</strong>を使えます。熱伝導率 \(k\) は断面積1 m²の層で温度勾配が1 K/mのときに通る熱の率（W/(m·K)）、密度 \(\rho\) は単位体積の質量（kg/m³）、比熱 \(c_p\) は定圧で質量1 kgを1 K上げるのに要る熱量（J/(kg·K)）です。つまり、熱が奥へ伝わりやすいほど、また同じ体積を温めるのに多くの熱が要るほど、接触面で熱を受け取りやすくなります。</p>
+<div class="eq"><strong>熱浸透率 \(e\)</strong>\[e=\sqrt{k\rho c_p}\]<p>単位は \(\mathrm{J/(m^2\,K\,s^{1/2})}\)。十分厚い均質な材料がよく接触する短時間の比較に使います。</p></div>
+<h3>家で比べる</h3>
+<p>同じ部屋に十分置いた厚手の木と金属に、同じ指で短時間ずつ触れます。室温に近い物だけを使い、直射日光に当たった物や薄い箔は外します。指を休ませ、触る順序を逆にも試すと、直前の接触の影響を分けやすくなります。</p>
+<p><strong>似た場面。</strong> 裸足でタイルへ踏み出すと一段冷たく感じるのも、接触直後の熱移動で考えられます。反対に材料のほうが指より温かければ、熱の向きは材料から指へ変わります。操作ノブの触感を比較するなら、材質だけでなく厚み、表面仕上げ、触れる時間をそろえると差を切り分けられます。</p>
+<p class="note-reference">根拠と続き · <a href="https://doi.org/10.1016/j.matdes.2012.05.054">Wongsriruksa ほかによる物性と触覚の比較研究</a> · <a href="#thermal-physics/temperature">温度と熱平衡</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/bottle"><small>次の記事</small>穴の開いたボトル</a></nav></section>
+
+<section class="chapter" id="science-notes/bottle">
+<p class="note-topic">家でできる実験 · 圧力</p>
+<h2>横穴を開けたボトル。ふたを閉めるだけで、水が止まる</h2>
+<p class="note-intro">水面より下に小さな穴が開いたボトルを流し台に置きます。出口の穴に触らず、上から入る空気を止めてみます。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>ふたを開ける</strong><div class="note-bottle note-bottle-open" aria-hidden="true"><i></i></div><p>上から空気が入り、横穴から水が出る。</p></div>
+  <div class="note-panel"><strong>ふたを閉める</strong><div class="note-bottle" aria-hidden="true"><i></i></div><p>少し水が出たあと、上の空気の圧力が下がる。</p></div>
+</div>
+<figcaption>ボトル下部の青い部分が水、右側の点が横穴です。両方とも横穴は開いています。</figcaption>
+</figure>
+<h3>流れを押す二つの圧力</h3>
+<p>ふたが開いていれば水面の上は外と同じ大気圧です。横穴の内側では、水面から穴までの水の重さの分だけ圧力が増えるので、外より高くなります。ふたを閉めた直後も水は少し出ます。上の空気は入れ替わらず、広い体積に膨らむので圧力が下がります。水柱による増加分と、上の空気の圧力低下がつり合うところで、穴を通る流れが止まり得ます。</p>
+<p>止まりかけた水について、水面上の圧力を \(p_{\mathrm{top}}\)、穴の高さの内側の水圧を \(p_{\mathrm{hole}}\)、水面から穴までの鉛直距離を \(h\)（m）とします。水の密度を \(\rho\)（kg/m³）、重力加速度の大きさを \(g\)（m/s²）とします。穴の外の大気圧を \(p_{\mathrm{air}}\) とします。小穴にできる曲がった水面の効果をひとまず省くと、穴の両側の差は次の式で考えられます。</p>
+<div class="eq"><strong>静水圧と、ふたを閉めたときのつり合い</strong>\[p_{\mathrm{hole}}=p_{\mathrm{top}}+\rho gh \simeq p_{\mathrm{air}}\]<p>水深10 cmなら \(\rho gh\) は約980 Paで、標準大気圧の約1%です。</p></div>
+<h3>試すときに一つだけ変える</h3>
+<p>空のやや硬いペットボトルの側面下部に、大人が押しピンで小穴を一つ開けます。押しピンは抜いて片づけ、水を入れて立て、流し台でふたを閉めたり緩めたりします。好条件は穴が水面より下、ふたが密閉、容器を握りつぶさないこと。穴が大きいと空気も入りやすく、水が断続的に出る場合があります。小穴では、液面が縮もうとする性質である<strong>表面張力</strong>も、水面を穴にとどめるのを助けます。</p>
+<p><strong>似た場面。</strong> 口の狭いボトルを傾けると「ゴボッ」となるのは、水の出口を空気の入口にも使うからです。出口と入口を分けると、この競合を減らせます。容器の排液が遅いときは、出口の径を広げる前に、空気の入口がふさがれていないかも確認します。</p>
+<p class="note-reference">根拠と続き · <a href="https://www.questacon.edu.au/sites/default/files/assets/visiting/spectacular_science_show/science_time/video_assets/activity_sheets_AS/water_AS_WA.pdf#page=1">豪州国立科学技術センターの水の実験</a> · <a href="#fluid-mechanics/hydrostatic">静水圧の求め方</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/touch"><small>前の記事</small>常温の金属が冷たい</a><a href="#science-notes/tape"><small>次の記事</small>透明なテープの色</a></nav></section>
+
+<section class="chapter" id="science-notes/tape">
+<p class="note-topic">家でできる実験 · 光</p>
+<h2>透明なテープに、見る向きで変わる色が出る</h2>
+<p class="note-intro">白を表示した液晶画面を偏光サングラス越しに暗くします。その間に透明なセロハンを入れると、暗い背景に色が現れることがあります。セロハンの向きや重ねた枚数だけを変えて比べられます。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>偏光を直交させる</strong><div class="note-optics" aria-hidden="true"><i class="note-filter">↕</i><i class="note-filter">↔</i><i class="note-dark-result"></i></div><p>画面の偏光 → サングラス → 暗い</p></div>
+  <div class="note-panel"><strong>間にセロハンを斜めに入れる</strong><div class="note-optics" aria-hidden="true"><i class="note-filter">↕</i><i class="note-film">↗</i><i class="note-filter">↔</i><i class="note-color-result"></i></div><p>画面 → セロハン → サングラス → 色</p></div>
+</div>
+<figcaption>矢印は光の進行方向でなく、振動の向きやフィルターの軸を表します。右の色は模式表示で、実際の色は材料と厚さで変わります。</figcaption>
+</figure>
+<h3>透明なのに、二つの振動がずれる</h3>
+<p>光の電場は進行方向と垂直に振動します。その振動が一つの方向にそろった光を<strong>直線偏光</strong>と呼びます。偏光サングラスは通しやすい振動方向を持つので、画面の振動とその方向が直角になると暗く見えます。</p>
+<p>セロハンのように振動方向により光の進み方が異なる性質を<strong>複屈折</strong>と呼びます。セロハンを斜めにすると、入射光の振動をセロハンの二つの軸に分けられます。二成分は異なる速さでフィルムを抜け、波の山が来るタイミングがずれます。出口で重なると、サングラスを通れる振動成分が生じます。ずれは光の波長ごとに異なるので、サングラスを通過する色の配分が変わります。</p>
+<div class="eq"><strong>白い光から色を選び出す条件</strong><p>直交する偏光の間に複屈折する材料を斜めに挟むと、波長ごとに異なる量の光が通ります。材料の軸を入射光の振動方向に合わせると、この効果は弱まります。</p></div>
+<h3>まず画面とサングラスだけで試す</h3>
+<p>白い液晶画面にサングラスをかざし、レンズを回して暗くなる角度を探します。その角度のまま、セロハンを入れて回し、1枚と2枚で比較します。画面が暗くならない場合は、白色照明を背に偏光フィルム2枚を使います。透明テープは材質により色が出にくいので、セロハンでも試せます。</p>
+<p><strong>似た場面。</strong> 透明プラスチックを曲げるなどして力をかけると、複屈折の変化を偏光の間で模様として観察できる材料があります。工学で応力の分布を可視化する<strong>光弾性</strong>は、その効果を利用します。</p>
+<p class="note-reference">根拠と続き · <a href="https://www2.oberlin.edu/physics/catalog/demonstrations/optics/cellophane.html">Oberlin Collegeのセロハン実験</a> · <a href="https://www.ligo.caltech.edu/LA/system/media_files/binaries/273/original/Polarizing_filters_and_light.pdf">LIGOの偏光実験と材料の観察</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/bottle"><small>前の記事</small>穴の開いたボトル</a><a href="#science-notes/moon"><small>次の記事</small>地平線の大きな月</a></nav></section>
+<section class="chapter" id="science-notes/moon">
+<p class="note-topic">宇宙 · 観察と測定</p>
+<h2>地平線の月は大きく見える。写真の横幅を測ると？</h2>
+<p class="note-intro">昇った直後の満月を見て「いつもの倍はある」と感じた夜でも、同じカメラで追って測ると、月の横幅はほとんど変わりません。感覚と測定値を別々に記録すると何が起きたか分かります。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>昇った直後</strong><div class="note-sky note-sky-low" aria-hidden="true"><i></i><b></b></div><p>地平線や建物のすぐ上に月がある。</p></div>
+  <div class="note-panel"><strong>高く昇ったあと</strong><div class="note-sky" aria-hidden="true"><i></i><b></b></div><p>建物から離れた空に月がある。</p></div>
+</div>
+<figcaption>左右の円は同じ直径の模式図です。<a href="https://science.nasa.gov/resource/photographing-the-moon-illusion/">NASAによる実際の比較写真</a>では、上下の高さより、左右の縁の幅に注目してください。</figcaption>
+</figure>
+<h3>カメラの倍率を固定し、画素で測る</h3>
+<p>同じ夜に、月が低いときと高いときに撮ります。同じレンズとズーム設定を使い、トリミング前の画像を同じ解像度で開きます。月の左右の縁の画素位置を取り、その差を比較します。白飛びで縁が広がる場合は露出を抑えます。特に地平線近くでは大気の屈折で上下につぶれることがあるので、今回は横幅を測ります。</p>
+<p>見かけの大きさを表す物理量が<strong>角直径</strong>です。観測者から見て月の左右の縁が作る角度で、月ではおよそ0.5°です。同じ夜でも観測者と月の距離には小さな変化があるため、厳密に同じ画素数である必要はありません。月が地平線近くで大きく感じられる現象を<strong>月の錯視</strong>と呼び、なぜそう感じるかの説明には未解決の部分があります。</p>
+<div class="eq"><strong>測定で区別できる二つの「大きさ」</strong><p>同じ夜に同じ倍率で撮ると、月の横方向の角直径はほぼ同じです。周囲の景色込みで人が感じる大きさには、これより大きな差が出ることがあります。</p></div>
+<p><strong>設計への転用。</strong> カメラで傷の大きさを比較する場合も、最初に画素の尺度を固定します。倍率を変えたり、試料の距離を変えたりした画像では、同じ欠陥でも画素数が変わります。実寸が分かる基準物を試料と同じ面に置くと、換算の基準になります。</p>
+<p class="note-reference">根拠 · <a href="https://science.nasa.gov/solar-system/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/">NASAによる月の錯視と仮説の整理</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/tape"><small>前の記事</small>透明なテープの色</a><a href="#science-notes/satellites"><small>次の記事</small>人工衛星とレーザー通信</a></nav></section>
+
+<section class="chapter" id="science-notes/satellites">
+<p class="note-topic">最近の人工衛星 · 通信と光学</p>
+<h2>なぜ人工衛星を何十機もまとめて打ち上げるのか</h2>
+<p class="note-intro">ESAの2026年版統計では、2025年の世界の打ち上げは300回超。軌道に入った新規ペイロード（衛星などの搭載物）は4,000超でした。この二つは別の数です。2026年9月には、SpaceXが通信サービス向けのStarlink V3を最初の1回で26機展開したと発表しました。</p>
+<h3>目的によって、衛星が運ぶものは違う</h3>
+<dl class="note-definitions">
+  <div><dt>通信</dt><dd>利用者のデータを中継します。Starlinkのような低軌道の通信衛星は空を横切るので、1機が去る前に別の衛星へ通信を引き継ぎます。多くの衛星で空の見える範囲と通信容量を確保します。</dd></div>
+  <div><dt>地球観測</dt><dd>地表を繰り返し測ります。例としてESAのSentinel-1は自ら電波を送って反射を測るレーダー衛星で、夜間や雲があるときも海氷・洪水・地表の変化を調べられます。</dd></div>
+  <div><dt>測位・時刻</dt><dd>GPSなどは衛星の位置と信号を出した時刻を送ります。受信機は複数の信号を使って位置と自分の時計のずれを推定します。</dd></div>
+</dl>
+<p>同じサービスを複数機で担う衛星群を<strong>コンステレーション</strong>と呼びます。一度に同じ衛星群へ送る便もあれば、別の事業者の衛星を一つのロケットに同乗させる<strong>ライドシェア</strong>もあります。ESAは両方を、1回あたりの搭載数が増えた要因に挙げています。4,000超という数字は世界の新規搭載物の総数で、通信衛星だけの内訳や稼働中の衛星数ではありません。</p>
+<h3>地上局の上まで、通信を宇宙で渡す</h3>
+<figure class="note-figure">
+<div class="note-relay" role="img" aria-label="利用者から衛星Aへ電波、衛星Aから衛星Bへレーザー、衛星Bから地上局へ電波で通信を中継する。">
+  <div class="note-relay-space"><span>衛星 A</span><i>⟶ レーザー ⟶</i><span>衛星 B</span></div>
+  <div class="note-relay-radio"><span>↑ 電波</span><span>↓ 電波</span></div>
+  <div class="note-relay-ground"><span>利用者の端末</span><span>地上局</span></div>
+</div>
+<figcaption>衛星間に光の経路を持つネットワークの一例。衛星Aから利用可能な地上局が見えない区間でも、別の衛星を介して通信を渡せます。</figcaption>
+</figure>
+<p>レーザーの細いビームは、光を相手の受光口の方向に集中させられます。ただし方向が少しずれるだけで相手を外します。実際の光通信端末では、まず予測した軌道からおおよその方向へ向け、相手の光信号を探し、検出した光の位置を使って向きを微調整し続けます。NASAはこの三段階を<strong>指向・捕捉・追尾</strong>と整理しています。</p>
+<p>たとえば距離 \(D\) が1,000 kmの衛星間リンクを考えます。狙いの角度の誤差を \(\delta\theta\)（ラジアン）、受信側の距離で測ったビーム中心の横ずれを \(s\)（m）とします。小さな角度では、横ずれは距離と角度の積になります。</p>
+<div class="eq"><strong>細いビームを遠くへ向けたときの角度誤差</strong>\[s \simeq D\,\delta\theta\]\[s=10^6\,\mathrm m \times 10^{-5} = 10\,\mathrm m\]<p>10マイクロラジアンずれたとする幾何学上の例です。実機のビーム幅や許容誤差を示す値ではありません。</p></div>
+<p><strong>設計で見る点。</strong> 必要な受光量は送信出力だけでなく、ビームの広がり、受光口の大きさ、姿勢の揺れで変わります。地上へ光で下ろす場合は雲が遮ることもあり、真空中の衛星間リンクと同じ前提は使えません。プリンターの光学系でも、光源単体の出力と、相手の面に実際に届いた量を分ける点は共通です。</p>
+<p class="note-reference">根拠 · <a href="https://www.esa.int/media/payloads-and-objects-2026-space-environment-report">ESAの2026年版打ち上げ統計</a> · <a href="https://starlink.com/sb/updates">Starlink公式のV3展開記録</a> · <a href="https://www.esa.int/media/copernicus-sentinel-1-radar-vision-for-copernicus">ESAのSentinel-1</a> · <a href="https://www.nasa.gov/wp-content/uploads/2026/05/9-soa-comm-2025-final.pdf#page=30">NASAの衛星間光通信技術レビュー</a> · <a href="https://link.springer.com/article/10.12942/lrr-2003-1">AshbyによるGPSの解説</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/moon"><small>前の記事</small>地平線の大きな月</a><a href="#science-notes/heat-pump"><small>次の記事</small>電気の3倍の熱</a></nav></section>
+
+<section class="chapter" id="science-notes/heat-pump">
+<p class="note-topic">生活・技術 · 熱の収支</p>
+<h2>電気を1 kWh使い、部屋に熱を3 kWh入れる</h2>
+<p class="note-intro">暖房エアコンと電気ヒーターに、同じ電力量を入れます。エアコンは外気からも熱を運び込むので、条件次第でヒーターより多くの熱を室内へ渡せます。</p>
+<figure class="note-figure">
+<div class="note-balance" role="img" aria-label="外気からの熱2キロワット時と、電気で加えた仕事1キロワット時を合わせ、部屋へ熱3キロワット時を渡す。">
+  <span>外気から<br><strong>熱 2 kWh</strong></span>
+  <span>電源から<br><strong>仕事 1 kWh</strong></span>
+  <i aria-hidden="true">⟶</i>
+  <span class="note-balance-out">室内へ<br><strong>熱 3 kWh</strong></span>
+</div>
+<figcaption>同じ運転時間でのエネルギー収支。暖房の成績係数が3で、図の外に熱が逃げる効果を省いた計算例です。</figcaption>
+</figure>
+<h3>外気より冷たい場所を、室外機に作る</h3>
+<p>冷媒は装置を循環して熱を運ぶ流体です。暖房時には低圧の冷媒を外気より低い温度で蒸発させ、室外側で外気から熱を受け取ります。その蒸気を圧縮機で圧縮すると、室内側で放熱できる高い温度・圧力になります。室内側で冷媒は熱を渡して凝縮し、膨張弁で減圧されて室外側へ戻ります。外が室内より寒くても、外気と直接熱を交換する相手は、外気よりさらに冷たい冷媒です。</p>
+<p>同じ時間内に室内へ渡る熱を \(Q_{\mathrm{room}}\)、外気から受け取る熱を \(Q_{\mathrm{outside}}\)、装置に投入する仕事を \(W\) とし、いずれも正の量を kWh で数えます。定常運転で装置内部へのエネルギー蓄積と図にない放熱を省くと、入ったエネルギーの和が出る熱になります。暖房で消費電力に対し何倍の熱を渡すかを<strong>成績係数（COP）</strong>といいます。</p>
+<div class="eq"><strong>暖房のエネルギー収支と成績係数</strong>\[Q_{\mathrm{room}}=Q_{\mathrm{outside}}+W\]\[\mathrm{COP}=\frac{Q_{\mathrm{room}}}{W}\]<p>COPが3、投入が1 kWhなら、室内への3 kWhのうち2 kWhが外気に由来します。この値は機種や運転条件で変わります。</p></div>
+<p><strong>設計への転用。</strong> 冷却が目的の<a href="#science-notes/dew">チラー</a>では、部品から取り去った熱と、装置が周囲へ捨てる熱を分けます。消費電力も加わるので、チラー本体を熱がこもる場所に置くと、冷やす対象以外の部分にはその熱が残ります。</p>
+<p class="note-reference">根拠と続き · <a href="https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/hvac_guide.pdf#page=25">米国エネルギー省の冷媒サイクルとCOPの解説</a> · <a href="#thermal-physics/energy">熱力学の第一法則</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/satellites"><small>前の記事</small>人工衛星とレーザー通信</a><a href="#science-notes/decoupling"><small>次の記事</small>数mmの配線と電源</a></nav></section>
+<section class="chapter" id="science-notes/decoupling">
+<p class="note-topic">産業用プリンター · 電源回路</p>
+<h2>コンデンサーの容量が同じでも、置き場所で効きが変わる</h2>
+<p class="note-intro">ヘッド駆動回路のICが急に電流を取り始めたとします。電源の出力端子で電圧が安定していても、離れたICの電源ピンでは、立ち上がりの短い間に電圧が落ちることがあります。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>電源のそばに置く</strong><div class="note-loop note-loop-wide"><span>コンデンサー</span><span>IC</span></div><p>電流の往路と戻りが長い。</p></div>
+  <div class="note-panel"><strong>ICのそばに置く</strong><div class="note-loop"><span>コンデンサー</span><span>IC</span></div><p>電源ピンと接地側へ短くつなぐ。</p></div>
+</div>
+<figcaption>電流変化の直後に、コンデンサーからICへ電流が回る経路の概念図です。上辺が電源側、下辺が戻り側です。戻り側の接続も短くします。</figcaption>
+</figure>
+<h3>数ナノ秒の間に電圧を使うのは、どの部分か</h3>
+<p>配線と戻り経路には、周囲に磁場を作るために急な電流変化を妨げる性質があり、<strong>インダクタンス</strong>で表します。回路の近くに置く<strong>デカップリングコンデンサー</strong>は、電源と接地の間に接続する局所的な電荷の蓄えです。ICが電流を急に取り始めると、遠い電源からの電流が追いつくまで、電荷の一部を近くから出せます。配線が長い場合や戻りが遠回りする場合は、コンデンサーからICへの経路にもインダクタンスが加わります。</p>
+<p>電流経路のインダクタンスを \(L\)（H）、そこを流れる電流の時間変化率を \(\mathrm di/\mathrm dt\)（A/s）、インダクタンス両端の電圧を \(v_L\)（V）とします。説明用に、\(L=5\) nHの経路で電流が2 nsの間に0.20 A増える場合を比べます。</p>
+<div class="eq"><strong>電流が急変するときのインダクタンス両端の電圧</strong>\[v_L=L\frac{\mathrm di}{\mathrm dt}\]\[v_L=(5\times10^{-9}\,\mathrm H)\frac{0.20\,\mathrm A}{2\times10^{-9}\,\mathrm s}=0.50\,\mathrm V\]<p>この経路に仮定した電流変化を与えた場合の寄与です。実際のピン電圧には、電源応答、容量、コンデンサー内部の抵抗やインダクタンス、回路の共振も効きます。</p></div>
+<h3>観測点は電源の端子か、負荷の足元か</h3>
+<p>設計レビューではコンデンサーとICの距離のほか、接地へ戻る経路を板のレイアウトで追います。測定では負荷が切り替わる時刻を基準に、ICの電源ピンと近くの接地との間を観測します。長いプローブの接地リードは、測る側に余分なループを作って波形を変え得ます。帯域と測定方法をそろえて比較します。</p>
+<p><strong>似た場面。</strong> モーターの大電流スイッチングでも、瞬間に電流がどこを回るかを同じように追います。電源装置の定格や配線の直流抵抗だけでは、切替時の波形は決まりません。</p>
+<p class="note-reference">根拠と続き · <a href="https://www.analog.com/media/jp/training-seminars/tutorials/MT-101.pdf#page=2">Analog Devices「MT-101」デカップリングと実装</a> · <a href="#electromagnetism/induction">自己誘導の原理</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/heat-pump"><small>前の記事</small>電気の3倍の熱</a><a href="#science-notes/uv-dose"><small>次の記事</small>LED-UVの強さと照射量</a></nav></section>
+
+<section class="chapter" id="science-notes/uv-dose">
+<p class="note-topic">産業用プリンター · LED-UV硬化</p>
+<h2>同じ80 mJ/cm²でも、硬化の結果が同じとは限らない</h2>
+<p class="note-intro">幅が狭く強いLED-UVランプと、幅が広く弱いランプを比べます。搬送されるインク面に届く総エネルギーをそろえても、照射している最中の強さは違います。</p>
+<p>ここで<strong>放射照度</strong>は、インク面の単位面積へ単位時間に届く光エネルギーです。図では長方形の高さが放射照度、横幅が同じ点の照射時間です。放射照度を時間にわたり足した、単位面積あたりの光エネルギーを<strong>積算照射量</strong>と呼びます。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>A　高く短い照射</strong><div class="note-dose" aria-hidden="true"><span class="note-dose-a"></span></div><p>4 W/cm² × 20 ms</p></div>
+  <div class="note-panel"><strong>B　低く長い照射</strong><div class="note-dose" aria-hidden="true"><span class="note-dose-b"></span></div><p>2 W/cm² × 40 ms</p></div>
+</div>
+<figcaption>二つの座標の縮尺は共通です。高さの単位は W/cm²、横幅の単位は ms。長方形の面積は同じです。実機の分布を長方形に置き換えた比較です。</figcaption>
+</figure>
+<h3>帯の幅と搬送速度が、当たる時間を決める</h3>
+<p>ランプが固定され、媒体が速さ \(v\)（cm/s）で動くとします。照射帯の搬送方向の幅を \(w\)（cm）、一つの点が照射される時間を \(t_{\mathrm{exp}}\)（s）、その点の放射照度を \(E(t)\)（W/cm²）とします。速度100 cm/sで2 cmの帯を横切るなら20 ms、4 cmなら40 msです。</p>
+<div class="eq"><strong>媒体の一点が受ける積算照射量 \(H\)</strong>\[t_{\mathrm{exp}}=\frac{w}{v}\]\[H=\int_0^{t_{\mathrm{exp}}} E(t)\,\mathrm dt\]<p>時刻 \(t=0\) は照射帯に入ったときです。図のAは \(4\times0.020=0.080\,\mathrm{J/cm^2}\)、Bは \(2\times0.040=0.080\,\mathrm{J/cm^2}\)。他の条件を固定し、搬送速度だけを2倍にすれば、同じ照射帯で積算照射量は半分です。</p></div>
+<h3>同じ照射量で試験片を替えてみると何が分かるか</h3>
+<p>光を吸収して反応を始める成分を<strong>光開始剤</strong>と呼びます。光開始剤が吸収しやすい波長は配合により違います。また反応性の高い分子などを介して硬化するラジカル型インクでは、空気中の酸素がその反応種を消費し、表面の硬化を妨げることがあります。短く強い照射と長く弱い照射のどちらが有利かは製品と条件に依存します。色や膜厚が変わると、光の届き方も変わるので結果を別に確かめます。</p>
+<p><strong>設計・評価の確認順。</strong> 保護カバーやインターロックを有効にしたまま、使用波長に対応した測定器で媒体面のピークと積算照射量を測ります。次に同じインク・膜厚・基材で、規定の付着性や耐摩耗性を試験します。表面の手触りだけで膜全体の状態を判断しません。図の80 mJ/cm²は計算例で、硬化の設定値ではありません。</p>
+<p class="note-reference">根拠 · <a href="https://phoseon.com/wp-content/uploads/2019/03/Phoseon-White-Paper_April-2018_Power-vs-Irradiance.pdf#page=8">Phoseonの放射照度・積算照射量の技術資料</a> · <a href="https://www.osti.gov/etdeweb/servlets/purl/20051927#page=9">印刷用UV硬化における酸素阻害</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/decoupling"><small>前の記事</small>数mmの配線と電源</a><a href="#science-notes/dew"><small>次の記事</small>チラー配管の結露</a></nav></section>
+
+<section class="chapter" id="science-notes/dew">
+<p class="note-topic">産業用プリンター · ランプ冷却</p>
+<h2>継手がぬれた。冷却水が漏れたのか、空気が結露したのか</h2>
+<p class="note-intro">水冷式LED-UVランプの配管を考えます。冷却液の温度を同じにしたままでも、湿度の高い日にだけ配管表面に水滴が出ることがあります。冷却液と外気の温度差より先に、配管表面と露点を比べます。</p>
+<p><strong>露点</strong>とは、空気中の水蒸気の量と圧力をほぼ一定に保って空気を冷やしたとき、水蒸気が飽和する温度です。飽和とは、その温度で空気中に存在できる水蒸気が上限に達した状態です。冷たい配管に接した空気が露点より下まで冷えると、水滴が生じ得ます。</p>
+<figure class="note-figure">
+<div class="note-pair">
+  <div class="note-panel"><strong>乾いた日</strong><div class="note-pipe" aria-hidden="true"></div><p>表面20 ℃ ＞ 露点 約15 ℃</p></div>
+  <div class="note-panel"><strong>湿った日</strong><div class="note-pipe note-pipe-wet" aria-hidden="true"></div><p>表面20 ℃ ＜ 露点 約24 ℃</p></div>
+</div>
+<figcaption>どちらも室温30 ℃、配管表面20 ℃とした例。左は相対湿度40%、右は70%。配管外側の丸は周囲の空気から生じる水滴です。</figcaption>
+</figure>
+<h3>設定値と、空気に触れる面の温度を分ける</h3>
+<p>相対湿度は、今の空気が含む水蒸気の圧力を、その温度で飽和する圧力で割った割合です。例えば気温30 ℃・相対湿度70%の露点は約24 ℃になります。空気が当たる配管外面の温度を \(T_s\)、その周囲の空気の露点を \(T_d\) とし、両方を℃で比べます。チラーの表示値が同じでも、配管の外面温度は断熱材の厚さ、継手、風、配管の位置によって違います。</p>
+<div class="eq"><strong>表面結露の温度条件</strong>\[T_s \lt T_d\]<p>周囲の空気にさらされた表面では、露点を下回ると結露し得ます。計測誤差や一時的な湿度上昇もあるため、露点ぎりぎりで設計しません。</p></div>
+<h3>現場で二つの原因を切り分ける</h3>
+<p>水滴の近くで気温と湿度を測り、露点を求めます。湿度センサーを離れた空調の吹き出し口に置いたままだと、実際に配管に触れる空気の値を見落とします。機器の手順に沿い、外装・継手・受け皿の水の位置と発生時刻、冷却回路の圧力や液量の推移も照合します。露点以下なら結露の説明がつきますが、漏れが併発していないかは別途確認します。</p>
+<p><strong>設計の選択肢。</strong> 配管の断熱と水蒸気を通しにくい外装、周囲の除湿、機器の許容条件内での冷媒温度設定を比較します。単に設定を上げるとランプの許容温度や出力条件を外す場合があるため、先にメーカーの冷却条件を確認します。冷たい飲料の缶に付く水滴も、同じく空気由来です。</p>
+<p class="note-reference">根拠 · <a href="https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html">米国気象局の露点の定義</a> · <a href="https://www.weather.gov/media/epz/wxcalc/rhTdFromWetBulb.pdf">露点換算に使った米国気象局の近似式</a> · <a href="https://www.smcworld.com/catalog/Chiller-en/mpv/cat43-hecr_en/data/cat43-hecr_en.pdf#page=28">SMCのチラー資料にある配管表面の結露注意事項</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/uv-dose"><small>前の記事</small>LED-UVの強さと照射量</a><a href="#science-notes/inkjet"><small>次の記事</small>インク滴のサテライト</a></nav></section>
+
+<section class="chapter" id="science-notes/inkjet">
+<p class="note-topic">産業用プリンター · インクジェット吐出</p>
+<h2>一発の吐出で、なぜ主滴の後ろに小さな滴ができるのか</h2>
+<p class="note-intro">印刷面の主ドットの近くに細かな点が出たとします。基材への着弾後に飛び散ったのか、空中ですでに別の滴ができていたのか。設計で先に分けたいのは、その二つです。</p>
+<figure class="note-figure">
+<div class="note-drop-frames">
+  <div class="note-panel"><strong>① 伸びる</strong><div class="note-jet jet-thread" aria-hidden="true"><i></i><b></b><em></em></div><p>ノズルから先端と液糸が伸びる。</p></div>
+  <div class="note-panel"><strong>② ちぎれる</strong><div class="note-jet jet-broken" aria-hidden="true"><i></i><b></b><em></em></div><p>液糸のくびれが切れ、小滴が残る。</p></div>
+  <div class="note-panel"><strong>③ 飛ぶ</strong><div class="note-jet jet-flight" aria-hidden="true"><i></i><b></b><em></em></div><p>主滴と小滴を別々に追う。</p></div>
+</div>
+<figcaption>灰色の口がノズル、青い大きな丸が主滴、細い青線が液糸、小さな丸がサテライトです。下が吐出方向。切れる場所や小滴の個数は例示です。</figcaption>
+</figure>
+<h3>パルスが終わっても、伸びた液体は動く</h3>
+<p>ピエゾ式の必要時吐出では、加えた電圧で変形する素子がインク室を押し引きし、圧力変化がノズルに届きます。先端は慣性で進むので、パルスのあとにも先端とノズルの間の液糸が伸びることがあります。細く長くなった液糸は、表面積を小さくする方向に働く表面張力で、太い部分が太く、くびれが細くなり、切れます。液糸が主滴に吸収される場合も、ちぎれて<strong>サテライト</strong>という副滴になる場合もあります。粘性は液体内部の相対運動を妨げ、変形の速さに影響します。</p>
+<p>小さな滴の径と体積の関係を見積もります。飛翔中の滴を球とみなし、体積を \(V\)（m³）、直径を \(d\)（m）とします。球の体積は直径の3乗に比例するので、体積の比ほどには見た目の直径は変わりません。</p>
+<div class="eq"><strong>球形と仮定したときの等価直径</strong>\[V=\frac{\pi d^3}{6}\]\[d=\left(\frac{6V}{\pi}\right)^{1/3}\]<p>1 pL（ピコリットル）は \(10^{-15}\,\mathrm{m^3}\)。体積10 pLの主滴は約27 µm、0.5 pLの副滴でも約10 µmです。基材上のドット径ではありません。</p></div>
+<h3>一枚の静止画より、吐出から着弾までの時系列</h3>
+<p>吐出信号から観察までの遅れをそろえ、早い時刻から着弾直前までの像を並べます。再現性がある吐出では、複数ショットを照明のタイミングをずらして撮り、各時刻を作る観察法があります。ショットごとの差を疑うなら、同じ遅れで何度も撮るか、一回の吐出を高速撮影します。追走滴が主滴と合体することもあるため、早い時刻の副滴の有無だけで印刷面への影響を判定しません。</p>
+<p><strong>設計の切り分け。</strong> 波形を替えた効果を調べるときは、ノズル・インク・温度・吐出周期を固定し、主滴と副滴の速度、飛翔方向、着弾時に分かれているかを比較します。液糸が切れる前から斜めに出る場合と、空中はまっすぐで着弾した瞬間に散る場合では、調べる箇所が変わります。蛇口にできる液体のくびれは、寸法や粘性が異なるものの、同じ分断の入り口を目で見られる例です。</p>
+<p class="note-reference">根拠と続き · <a href="https://www.mdpi.com/2227-9717/10/5/932#sec2dot2-processes-10-00932">査読レビューの形成過程と観察例</a> · <a href="https://doi.org/10.1016/j.jmapro.2023.08.021">Wangほかの駆動波形の研究</a> · <a href="#fluid-mechanics/interfaces">表面張力と界面</a></p>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/dew"><small>前の記事</small>チラー配管の結露</a></nav></section></article>
     <section id="chemistry" class="reader-subject-page chapter" hidden>
       <h1>化学</h1>
       <p>原子と分子、熱力学と平衡、界面と溶液が準備項目です。</p>
@@ -3514,6 +3880,7 @@ for steps in (10, 20, 40, 80):
   const bookSelect = document.getElementById('book-select');
   const chapterSelect = document.getElementById('chapter-select');
   const subjectLinks = [...document.querySelectorAll('[data-subject]')];
+  const itemLabels = document.querySelectorAll('[data-reader-item-label]');
   const books = [...document.querySelectorAll('[data-book-page]')].map((page) => {
     const id = page.dataset.bookPage;
     const link = document.querySelector('[data-book-link="' + id + '"]');
@@ -3554,6 +3921,7 @@ for steps in (10, 20, 40, 80):
     const changed = currentBook !== book;
     currentBook = book;
     const category = subject?.id || book.category;
+    for (const label of itemLabels) label.textContent = category === 'notes' ? '記事' : '章';
     if (book) subjectLinks.find((link) => link.dataset.subject === category).hash = book.id;
     for (const entry of books) {
       entry.page.hidden = entry !== book;
