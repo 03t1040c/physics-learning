@@ -631,120 +631,24 @@ html:has(body.portable) {
 .chapter > .note-topic { margin: 0 0 .4rem; }
 .note-intro { font-size: 1.04rem; }
 .note-reference { font-size: .86rem; color: var(--muted); }
+
 .note-figure {
-  --note-mark: #4da4ed;
-  --note-edge: #8496ad;
-  margin: 1.05rem 0;
-  padding: clamp(.45rem, 2.3vw, .9rem);
-  border: 1px solid var(--line);
-  border-radius: .65rem;
-  background: var(--equation);
+  --extra: #ffc179;
+  margin: 1.1rem auto;
+  max-width: 34rem;
+  border-block: 1px solid var(--line);
+  padding: .9rem 0;
 }
-.note-figure figcaption { margin-top: .55rem; }
-.note-pair, .note-drop-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-.note-drop-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.note-panel {
-  min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-  padding: clamp(.35rem, 2vw, .7rem);
-  text-align: center;
-  font-size: .88rem;
-}
-.note-panel p { margin: .35rem 0 0; line-height: 1.5; }
-.note-contact { display: grid; justify-items: center; gap: .25rem; margin: .7rem 0 .4rem; }
-.note-transfer { width: .65rem; height: 2rem; background: var(--note-mark); clip-path: polygon(25% 0,75% 0,75% 66%,100% 66%,50% 100%,0 66%,25% 66%); }
-.note-transfer-wide { width: 2.15rem; }
-.note-slab { width: min(100%, 6.4rem); border: 1px solid var(--note-edge); padding: .1rem; color: #0d2037; border-radius: .23rem; }
-.note-metal { background: linear-gradient(115deg, #b3bfc9, #e0e9f3 45%, #a4b2c4); }
-.note-wood { background: repeating-linear-gradient(3deg, #e4be93 0 6px, #d5aa7a 7px 8px); }
-.note-bottle {
-  width: 3.3rem;
-  height: 4.6rem;
-  margin: 1rem auto .3rem;
-  position: relative;
-  border: 2px solid var(--note-edge);
-  border-radius: .6rem .6rem .4rem .4rem;
-  background: linear-gradient(transparent 37%, #4da4ed65 37%);
-}
-.note-bottle::before {
-  content: "";
-  position: absolute;
-  width: 1.2rem;
-  height: .55rem;
-  background: var(--note-edge);
-  top: -.65rem;
-  left: calc(50% - .6rem);
-  border-radius: .12rem;
-}
-.note-bottle-open::before { background: transparent; border: 1px solid var(--note-edge); border-top: 0; }
-.note-bottle i { position: absolute; right: -.23rem; bottom: 26%; width: .35rem; height: .35rem; border-radius: 50%; background: var(--note-mark); }
-.note-bottle-open i::after {
-  content: "";
-  position: absolute;
-  inset: 1px auto auto 2px;
-  width: clamp(.75rem, 5vw, 2.4rem);
-  height: .9rem;
-  border-top: .18rem solid var(--note-mark);
-  border-radius: 0 100% 0 0;
-  transform: rotate(12deg);
-  transform-origin: left;
-}
-.note-optics { display: flex; justify-content: center; gap: .18rem; margin: .75rem 0; }
-.note-optics i { width: min(1.5rem, 22%); aspect-ratio: 1; display: grid; place-items: center; font-style: normal; border: 1px solid var(--note-edge); border-radius: .2rem; }
-.note-filter { background: var(--equation); }
-.note-film { background: #d4a457; color: #192235; }
-.note-dark-result { background: #111620; }
-.note-color-result { background: linear-gradient(135deg,#70b4ed,#dca9f8 48%,#f4c06a); }
-.note-sky { height: 5.8rem; margin-top: .65rem; position: relative; overflow: hidden; background: #142442; border-radius: .25rem; }
-.note-sky i { position: absolute; top: .7rem; left: calc(50% - .82rem); width: 1.64rem; height: 1.64rem; border-radius: 50%; background: #ffe9bb; }
-.note-sky-low i { top: 2.2rem; }
-.note-sky b { position: absolute; bottom: 0; left: 0; width: 100%; height: 38%; background: #242e46; clip-path: polygon(0 40%,16% 40%,16% 0,29% 0,29% 62%,65% 62%,65% 30%,82% 30%,82% 52%,100% 52%,100% 100%,0 100%); }
-.note-definitions { display: grid; gap: .42rem; }
-.note-definitions div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .55rem; padding: .45rem .65rem; border-inline-start: 2px solid var(--accent-rule); background: var(--equation); }
-.note-definitions dt { font-weight: 700; }
-.note-definitions dd { margin: 0; }
-.note-relay { display: grid; gap: .15rem; text-align: center; font-size: .85rem; }
-.note-relay-space { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: .2rem; }
-.note-relay-radio, .note-relay-ground { display: flex; justify-content: space-between; gap: .4rem; }
-.note-relay-radio > span, .note-relay-ground > span { width: 30%; }
-.note-relay-space span, .note-relay-ground span { border: 1px solid var(--line); border-radius: .25rem; background: var(--surface); padding: .3rem .1rem; }
-.note-relay-space i, .note-relay-radio { color: var(--accent); font-style: normal; }
-.note-balance { display: grid; grid-template-columns: 1fr 1fr auto 1fr; gap: .25rem; align-items: center; text-align: center; font-size: .84rem; }
-.note-balance span { background: var(--surface); padding: .4rem .2rem; border-radius: .25rem; border: 1px solid var(--line); }
-.note-balance .note-balance-out { border-color: var(--accent-rule); color: var(--accent); }
-.note-balance i { font-style: normal; }
-.note-loop { display: flex; justify-content: space-between; align-items: center; gap: .15rem; width: 87%; border: 2px solid var(--note-mark); border-radius: .3rem; min-height: 2.5rem; margin: .6rem auto; font-size: .76rem; }
-.note-loop-wide { width: 100%; min-height: 3.45rem; border-style: dashed; }
-.note-loop span { background: var(--surface); padding: .05rem; overflow-wrap: anywhere; }
-.note-dose { display: flex; align-items: end; height: 4rem; margin: .55rem auto; border-inline-start: 1px solid var(--note-edge); border-bottom: 1px solid var(--note-edge); }
-.note-dose span { border: 1px solid var(--note-mark); background: #4da4ed65; }
-.note-dose .note-dose-a { width: 46%; height: 86%; }
-.note-dose .note-dose-b { width: 92%; height: 43%; }
-.note-pipe {
-  height: .9rem;
-  margin: 1rem .3rem 1.3rem;
-  border: solid 1px var(--note-edge);
-  border-radius: 1rem;
-  background: linear-gradient(#c0d2e4,#5c89a8);
-  position: relative;
-}
-.note-pipe::before { content: ""; position: absolute; left: 50%; top: -.3rem; width: .8rem; height: 1.4rem; border: 1px solid #8496ad; border-radius: .2rem; background: #9eb2c5; }
-.note-pipe-wet::after { content: ""; position: absolute; top: 100%; left: 35%; width: .35rem; height: .35rem; border-radius: 50%; background: var(--note-mark); box-shadow: .8rem .35rem var(--note-mark), 1.65rem .13rem var(--note-mark); }
-.note-jet { height: 5.9rem; position: relative; margin: .55rem auto .3rem; width: 2.3rem; }
-.note-jet i { position: absolute; inset: 0 0 auto; border-inline: .8rem solid var(--note-edge); height: .5rem; }
-.note-jet b, .note-jet em { position: absolute; display: block; background: var(--note-mark); left: 50%; transform: translateX(-50%); }
-.note-jet b { top: 49%; width: 1.1rem; height: 1.15rem; border-radius: 50%; }
-.jet-thread em { top: .42rem; height: 3.05rem; width: .23rem; clip-path: polygon(8% 0,92% 0,90% 38%,66% 48%,93% 65%,100% 100%,0 100%,15% 65%,38% 48%,13% 38%); }
-.jet-broken b { top: 62%; }
-.jet-broken em, .jet-flight em { top: 42%; width: .45rem; height: .47rem; border-radius: 50%; }
-.jet-flight b { top: 77%; }
-.jet-flight em { top: 55%; }
-@media (max-width: 420px) {
-  .note-definitions div { grid-template-columns: 1fr; gap: 0; }
-  .note-loop { font-size: .68rem; }
-  .note-drop-frames .note-panel { font-size: .79rem; }
+[data-reader-theme="light"] .note-figure { --extra: #a34708; }
+.note-figure svg { display:block; width: min(100%, 25rem); margin:auto; overflow:visible; }
+.note-figure figcaption { font-size:.9rem; line-height:1.6; color:var(--muted); margin-top:.7rem; }
+.note-test { border-top: 2px solid var(--accent-rule); margin-top:1.6rem; padding-top:1rem; }
+.note-test summary { color:var(--accent); cursor:pointer; }
+.chapter:has(.note-topic) :is(h2,h3) { text-wrap: balance; }
+.chapter:has(.note-topic) .eq p:last-child { margin-bottom:0; }
+@container (max-width: 320px) {
+  .note-topic ~ .eq { padding-inline: .52rem; }
+  .note-topic ~ .eq math[display=block] { font-size:1rem; }
 }
 
 </style>
@@ -820,7 +724,7 @@ html:has(body.portable) {
 <ol data-book-toc="complex-analysis" hidden><li><a href="#complex-analysis/plane">1　複素平面と回転</a></li><li><a href="#complex-analysis/analytic">2　複素微分と正則性</a></li><li><a href="#complex-analysis/contour">3　複素積分とコーシー</a></li><li><a href="#complex-analysis/series">4　級数・特異点・分枝</a></li><li><a href="#complex-analysis/residue">5　留数と実積分</a></li><li><a href="#complex-analysis/engineering">6　極と時間応答・等角写像</a></li><li><a href="#complex-analysis/check">7　確認問題</a></li></ol>
 <ol data-book-toc="differential-geometry" hidden><li><a href="#differential-geometry/charts">1　座標と接空間</a></li><li><a href="#differential-geometry/metric">2　余接・計量・面積</a></li><li><a href="#differential-geometry/induced-metric">実例　球面の誘導計量</a></li><li><a href="#differential-geometry/connection">3　共変微分</a></li><li><a href="#differential-geometry/geodesics">4　測地線と平行移動</a></li><li><a href="#differential-geometry/curvature">5　曲率を手計算</a></li><li><a href="#differential-geometry/forms">6　微分形式とStokes</a></li><li><a href="#differential-geometry/relativity-bridge">7　時空と観測量</a></li><li><a href="#differential-geometry/geometry-practice">8　確認問題</a></li></ol>
 <ol data-book-toc="partial-differential-equations" hidden><li><a href="#partial-differential-equations/characteristics">1　移流と特性曲線</a></li><li><a href="#partial-differential-equations/types">2　方程式の型と条件</a></li><li><a href="#partial-differential-equations/eigenmodes">3　混合境界の固有モード</a></li><li><a href="#partial-differential-equations/green">4　グリーン関数と点源</a></li><li><a href="#partial-differential-equations/heat-kernel">5　拡散核と鏡像</a></li><li><a href="#partial-differential-equations/finite-difference">6　差分法と安定性</a></li><li><a href="#partial-differential-equations/finite-element">7　弱形式と有限要素法</a></li><li><a href="#partial-differential-equations/pde-practice">8　計算の確認</a></li></ol>
-<ol data-book-toc="science-notes" hidden><li><a href="#science-notes/touch">常温の金属が冷たい</a></li><li><a href="#science-notes/bottle">穴の開いたボトル</a></li><li><a href="#science-notes/tape">透明なテープの色</a></li><li><a href="#science-notes/moon">地平線の大きな月</a></li><li><a href="#science-notes/satellites">人工衛星とレーザー通信</a></li><li><a href="#science-notes/heat-pump">電気の3倍の熱</a></li><li><a href="#science-notes/decoupling">数mmの配線と電源</a></li><li><a href="#science-notes/uv-dose">LED-UVの強さと照射量</a></li><li><a href="#science-notes/dew">チラー配管の結露</a></li><li><a href="#science-notes/inkjet">インク滴のサテライト</a></li></ol>
+<ol data-book-toc="science-notes" hidden><li><a href="#science-notes/touch">常温の金属が冷たい</a></li><li><a href="#science-notes/bottle">穴の開いたボトル</a></li><li><a href="#science-notes/tape">セロハンの色</a></li><li><a href="#science-notes/moon">地平線の大きな月</a></li><li><a href="#science-notes/satellites">人工衛星とレーザー通信</a></li><li><a href="#science-notes/heat-pump">電気の3倍の熱</a></li><li><a href="#science-notes/decoupling">配線と瞬間的な電圧降下</a></li><li><a href="#science-notes/uv-dose">LED-UVの強さと照射量</a></li><li><a href="#science-notes/dew">チラー配管の結露</a></li><li><a href="#science-notes/inkjet">インク滴のサテライト</a></li></ol>
     </nav>
   </aside>
   <div class="reader-pages">
@@ -3639,229 +3543,213 @@ for steps in (10, 20, 40, 80):
 <figure class="concept-figure explainer-figure"><figcaption><strong>同じ熱方程式で棒の端だけを変える</strong><span>材料も棒の長さも同じにして、熱の出入りを変えます。</span></figcaption><ul class="concept-diagram concept-compare"><li><strong>温度固定の端</strong><span>端で温度差ゼロ</span></li><li><strong>断熱の端</strong><span>端で温度の空間微分がゼロ</span></li></ul></figure>
 <nav class="chapter-navigation" aria-label="前後の章"><a href="#partial-differential-equations/finite-element"><small>前の章</small>7　弱形式と有限要素法</a></nav></section>
 <nav class="next" aria-label="関連する教材"><a href="#calculus-and-equations">微積分・微分方程式</a><a href="#fluid-mechanics">流体力学</a><a href="#electromagnetism">電磁気学</a><a href="#numerical-methods">数値計算</a></nav></article>
-<article class="reader-book" data-book-page="science-notes" hidden><header class="hero"><p class="label">雑学</p><h1>科学の雑学</h1><p>家で見つかる現象から、衛星時計や産業用プリンターまで。何が起きたか、どう見分けるかを一つずつ読み解く。</p></header><nav class="notes-index" aria-label="雑学の記事一覧">
+<article class="reader-book" data-book-page="science-notes" hidden><header class="hero"><p class="label">雑学</p><h1>科学の雑学</h1><p>家で見つかる現象から、衛星の光通信や産業用プリンターまで。何が起きたか、どう見分けるかを一つずつ読み解く。</p></header><nav class="notes-index" aria-label="雑学の記事一覧">
 <a href="#science-notes/touch"><small>生活</small><strong>同じ20 ℃なのに、なぜ金属だけ冷たい？</strong></a>
 <a href="#science-notes/bottle"><small>実験</small><strong>穴を塞がず、水の流れを止める</strong></a>
-<a href="#science-notes/tape"><small>実験</small><strong>透明なテープから色を取り出す</strong></a>
+<a href="#science-notes/tape"><small>実験</small><strong>透明なセロハンから色を取り出す</strong></a>
 <a href="#science-notes/moon"><small>宇宙・観察</small><strong>地平線の月を写真で測ると</strong></a>
 <a href="#science-notes/satellites"><small>宇宙・最近の技術</small><strong>なぜ人工衛星を何十機もまとめて打ち上げる？</strong></a>
 <a href="#science-notes/heat-pump"><small>生活・技術</small><strong>電気1 kWhで、部屋に熱3 kWh</strong></a>
 <a href="#science-notes/decoupling"><small>産業用プリンター・回路</small><strong>同じコンデンサーでも置き場所で効きが変わる</strong></a>
-<a href="#science-notes/uv-dose"><small>産業用プリンター・硬化</small><strong>明るさだけではLED-UVの照射量は決まらない</strong></a>
+<a href="#science-notes/uv-dose"><small>産業用プリンター・硬化</small><strong>ピーク値だけではLED-UVの照射量は決まらない</strong></a>
 <a href="#science-notes/dew"><small>産業用プリンター・冷却</small><strong>漏れていない冷却配管がぬれる</strong></a>
 <a href="#science-notes/inkjet"><small>産業用プリンター・吐出</small><strong>一発の吐出で小さな追走滴が生まれる</strong></a>
 </nav>
 
 <section class="chapter" id="science-notes/touch">
-<p class="note-topic">生活 · 熱</p>
-<h2>同じ20 ℃でも、金属はなぜ冷たい？</h2>
-<p class="note-intro">室内に置いた金属のスプーンと厚い木のまな板。どちらも室温に落ち着いていても、触れた瞬間の冷たさは違います。指の皮膚が冷える速さを比べると、その違いを説明できます。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>室温に置いた金属</strong><div class="note-contact"><span>指の皮膚</span><span class="note-transfer note-transfer-wide" aria-hidden="true"></span><span class="note-slab note-metal">金属</span></div><p>接触直後は、皮膚から熱が速く移る。</p></div>
-  <div class="note-panel"><strong>同じ室温の木</strong><div class="note-contact"><span>指の皮膚</span><span class="note-transfer" aria-hidden="true"></span><span class="note-slab note-wood">木</span></div><p>皮膚から熱がゆっくり移る。</p></div>
-</div>
-<figcaption>矢印は指から材料へ移る熱。幅は熱の移りやすさを示す模式図で、実測値ではありません。</figcaption>
-</figure>
-<h3>接触面のすぐ奥で、熱はどう動くか</h3>
-<p>触れる前の指が材料より温かいと、熱は指から材料へ移ります。金属では接触面に入った熱が奥へ伝わりやすく、指の近くに熱がたまりにくいので、指から熱が流れ続けます。木では指に近い部分の温度が先に上がり、指と接触面の温度差が早く縮まります。人がさわって感じる冷たさについて、材質の物性と官能評価を比較した研究があります。</p>
-<p>熱の受け渡しを短時間で比較するときは<strong>熱浸透率</strong>を使えます。熱伝導率 \(k\) は断面積1 m²の層で温度勾配が1 K/mのときに通る熱の率（W/(m·K)）、密度 \(\rho\) は単位体積の質量（kg/m³）、比熱 \(c_p\) は定圧で質量1 kgを1 K上げるのに要る熱量（J/(kg·K)）です。つまり、熱が奥へ伝わりやすいほど、また同じ体積を温めるのに多くの熱が要るほど、接触面で熱を受け取りやすくなります。</p>
-<div class="eq"><strong>熱浸透率 \(e\)</strong>\[e=\sqrt{k\rho c_p}\]<p>単位は \(\mathrm{J/(m^2\,K\,s^{1/2})}\)。十分厚い均質な材料がよく接触する短時間の比較に使います。</p></div>
-<h3>家で比べる</h3>
-<p>同じ部屋に十分置いた厚手の木と金属に、同じ指で短時間ずつ触れます。室温に近い物だけを使い、直射日光に当たった物や薄い箔は外します。指を休ませ、触る順序を逆にも試すと、直前の接触の影響を分けやすくなります。</p>
-<p><strong>似た場面。</strong> 裸足でタイルへ踏み出すと一段冷たく感じるのも、接触直後の熱移動で考えられます。反対に材料のほうが指より温かければ、熱の向きは材料から指へ変わります。操作ノブの触感を比較するなら、材質だけでなく厚み、表面仕上げ、触れる時間をそろえると差を切り分けられます。</p>
-<p class="note-reference">根拠と続き · <a href="https://doi.org/10.1016/j.matdes.2012.05.054">Wongsriruksa ほかによる物性と触覚の比較研究</a> · <a href="#thermal-physics/temperature">温度と熱平衡</a></p>
+<p class="note-topic">生活 · 触覚</p><h2>20 ℃ の板に触れた指は、何度まで冷える？</h2>
+<p class="note-intro">同じ室内に一晩置いた金属と木の板を、左右の指で触り比べてみてください。金属のほうが冷たく感じたら、左右を入れ替えてみます。温度計ではどちらも 20 ℃ だったとして、指の表面でも同じ温度を経験したのでしょうか。</p>
+<h3>触れた場所に温度計を挟めたら？</h3>
+<p>指は初め 32 ℃ とします。触れると指から板へ熱が移ります。木は触れた付近に熱がたまり、そこだけすぐ温まります。金属は受け取った熱を奥へ逃がしやすく、表面が温まりにくい。その分、密着した指の表面は冷えます。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 225" role="img" aria-label="板20度、指32度。接触面は金属なら21度、木なら29度となる仮定例。"><g transform="translate(0 0)"><text x="12" y="16" text-anchor="start" fill="var(--accent)" font-size="14">金属の板</text><text x="288" y="16" text-anchor="end" fill="currentColor" font-size="14">指の内部</text><path d="M30 48H270" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><path d="M30 48H50" stroke="var(--accent)" stroke-width="6" fill="none" stroke-dasharray="none"/><path d="M50 48H270" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="50" cy="48" r="5" fill="var(--accent)"/><text x="50" y="37" text-anchor="middle" fill="var(--accent)" font-size="14">21 ℃</text><text x="30" y="70" text-anchor="middle" fill="currentColor" font-size="14">20 ℃</text><text x="270" y="70" text-anchor="middle" fill="currentColor" font-size="14">32 ℃</text><path d="M205 82L88 82M95.10 85.69L88 82 95.10 78.31" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="149" y="100" text-anchor="middle" fill="currentColor" font-size="14">指から板へ熱が移る</text></g><g transform="translate(0 121)"><text x="12" y="16" text-anchor="start" fill="var(--extra)" font-size="14">木の板</text><text x="288" y="16" text-anchor="end" fill="currentColor" font-size="14">指の内部</text><path d="M30 48H270" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><path d="M30 48H210" stroke="var(--extra)" stroke-width="6" fill="none" stroke-dasharray="none"/><path d="M210 48H270" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="210" cy="48" r="5" fill="var(--extra)"/><text x="210" y="37" text-anchor="middle" fill="var(--extra)" font-size="14">29 ℃</text><text x="30" y="70" text-anchor="middle" fill="currentColor" font-size="14">20 ℃</text><text x="270" y="70" text-anchor="middle" fill="currentColor" font-size="14">32 ℃</text><path d="M205 82L88 82M95.10 85.69L88 82 95.10 78.31" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="149" y="100" text-anchor="middle" fill="currentColor" font-size="14">指から板へ熱が移る</text></g></svg><figcaption>横軸は温度。丸が触れた面の温度。破線の長さが指の表面の温度低下を示す。下の矢印は熱の向きだけを示す。</figcaption></figure>
+<p>図の 21 ℃ と 29 ℃ は次の仮定から計算した例です。実際の指や板の測定値ではありません。</p>
+<h3>真ん中の 26 ℃ にならないのはなぜ？</h3>
+<p>同じ面積、同じ短い時間で、表面の温度が初めの温度から 1 ℃ 変わるごとに受け渡す熱量を比べます。この受け渡しやすさを表す材料の性質が熱浸透率です。熱を奥へ伝えやすく、同じ体積を温めるのに多くの熱が要るほど大きくなります。</p>
+<p>初めに内部の温度が一様で、境目に隙間がなく、裏面の影響を無視できる厚板を考えます。このとき物体の中で熱がどう広がるかを表す熱伝導方程式の解から、受け渡す熱量は熱浸透率と表面の温度変化の積に比例します。ここではこの結果を使います。血流や表面の凹凸は省きます。</p>
+<p>板の熱浸透率が指の何倍かを \(r\)、板の表面の上昇幅を \(x\)（℃）とします。温度差は初め 12 ℃。板が 1 ℃ 上がれば指は 11 ℃ 下がって同じ温度になります。一般に指の低下幅は \(12-x\) です。</p>
+<div class="eq"><strong>接触面の熱収支</strong><p>指が失う熱と板が得る熱は等しい。共通の比例係数と指の熱浸透率で両辺を割ると\[12-x=rx\]\[12=(1+r)x\]\[x=\frac{12}{1+r}\]</p></div>
+<p>金属を指の 11 倍と仮定すると、上昇は \(12/12=1\) ℃。木を指の 3 分の 1 とすると \(12/(1+1/3)=9\) ℃。20 ℃ に足すと図の温度になります。真ん中になるのは両側の熱浸透率が等しいときです。</p>
+<div class="note-test"><h3>自分で確かめる</h3><p>指は 32 ℃ のまま、同じ金属で、板の初めの温度だけを 26 ℃ にしたら？　薄い金属箔を樹脂に貼ったノブにもそのまま使える？</p><details><summary>答えと考え方</summary><p>差は 6 ℃ なので上昇は \(6/12=0.5\) ℃。接触面は 26.5 ℃。箔の裏まで熱が届くと樹脂も熱の受け渡しに参加し、厚い金属だけの計算から外れます。</p></details></div>
+<p class="note-reference"><a href="https://www.fujipress.jp/main/wp-content/themes/Fujipress/phyosetsu.php?ppno=ROBOT001800030001#page=3">指と物体の接触温度モデル（図3）</a> · <a href="https://doi.org/10.1016/j.matdes.2012.05.054">Wongsriruksa ほかによる物性と触覚の比較研究</a> · <a href="#thermal-physics/temperature">温度と熱平衡</a></p>
 <nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/bottle"><small>次の記事</small>穴の開いたボトル</a></nav></section>
 
 <section class="chapter" id="science-notes/bottle">
-<p class="note-topic">家でできる実験 · 圧力</p>
-<h2>横穴を開けたボトル。ふたを閉めるだけで、水が止まる</h2>
-<p class="note-intro">水面より下に小さな穴が開いたボトルを流し台に置きます。出口の穴に触らず、上から入る空気を止めてみます。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>ふたを開ける</strong><div class="note-bottle note-bottle-open" aria-hidden="true"><i></i></div><p>上から空気が入り、横穴から水が出る。</p></div>
-  <div class="note-panel"><strong>ふたを閉める</strong><div class="note-bottle" aria-hidden="true"><i></i></div><p>少し水が出たあと、上の空気の圧力が下がる。</p></div>
-</div>
-<figcaption>ボトル下部の青い部分が水、右側の点が横穴です。両方とも横穴は開いています。</figcaption>
-</figure>
-<h3>流れを押す二つの圧力</h3>
-<p>ふたが開いていれば水面の上は外と同じ大気圧です。横穴の内側では、水面から穴までの水の重さの分だけ圧力が増えるので、外より高くなります。ふたを閉めた直後も水は少し出ます。上の空気は入れ替わらず、広い体積に膨らむので圧力が下がります。水柱による増加分と、上の空気の圧力低下がつり合うところで、穴を通る流れが止まり得ます。</p>
-<p>止まりかけた水について、水面上の圧力を \(p_{\mathrm{top}}\)、穴の高さの内側の水圧を \(p_{\mathrm{hole}}\)、水面から穴までの鉛直距離を \(h\)（m）とします。水の密度を \(\rho\)（kg/m³）、重力加速度の大きさを \(g\)（m/s²）とします。穴の外の大気圧を \(p_{\mathrm{air}}\) とします。小穴にできる曲がった水面の効果をひとまず省くと、穴の両側の差は次の式で考えられます。</p>
-<div class="eq"><strong>静水圧と、ふたを閉めたときのつり合い</strong>\[p_{\mathrm{hole}}=p_{\mathrm{top}}+\rho gh \simeq p_{\mathrm{air}}\]<p>水深10 cmなら \(\rho gh\) は約980 Paで、標準大気圧の約1%です。</p></div>
-<h3>試すときに一つだけ変える</h3>
-<p>空のやや硬いペットボトルの側面下部に、大人が押しピンで小穴を一つ開けます。押しピンは抜いて片づけ、水を入れて立て、流し台でふたを閉めたり緩めたりします。好条件は穴が水面より下、ふたが密閉、容器を握りつぶさないこと。穴が大きいと空気も入りやすく、水が断続的に出る場合があります。小穴では、液面が縮もうとする性質である<strong>表面張力</strong>も、水面を穴にとどめるのを助けます。</p>
-<p><strong>似た場面。</strong> 口の狭いボトルを傾けると「ゴボッ」となるのは、水の出口を空気の入口にも使うからです。出口と入口を分けると、この競合を減らせます。容器の排液が遅いときは、出口の径を広げる前に、空気の入口がふさがれていないかも確認します。</p>
+<p class="note-topic">家で試す · 圧力</p><h2>水の出口を開けたまま、ふたで流れを止める</h2>
+<p class="note-intro">流し台で、側面の下のほうに小穴が一つある硬めの透明ボトルに水を入れます。ふたを開けて水が出ることを確かめ、容器を握らずふたを閉めます。水が少し出てから止まったら、もう一度緩めてみてください。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 208" role="img" aria-label="左は上から空気が入り横から水が出る。右は水面が下がって空気が膨らみ止まる。"><g transform="translate(4 0)"><text x="65" y="16" text-anchor="middle" fill="currentColor" font-size="14">ふたを開く</text><path d="M43 38V50L18 63V177H111V149M111 144V63L86 50V38" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="20" y="67" width="89" height="109" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><path d="M65 24L65 58M68.69 50.90L65 58 61.31 50.90" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="65" y="83" text-anchor="middle" fill="var(--accent)" font-size="14">水面</text><text x="65" y="132" text-anchor="middle" fill="currentColor" font-size="14">水</text><circle cx="111" cy="146" r="3" fill="var(--accent)"/><path d="M111 146Q136 146 140 176" stroke="var(--accent)" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="66" y="199" text-anchor="middle" fill="var(--accent)" font-size="14">水が出る</text></g><g transform="translate(154 0)"><text x="65" y="16" text-anchor="middle" fill="currentColor" font-size="14">密閉後</text><path d="M43 38V50L18 63V177H111V149M111 144V63L86 50V38" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="20" y="75" width="89" height="101" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="40" y="34" width="49" height="9" fill="currentColor" fill-opacity="0.5" stroke="currentColor"/><text x="65" y="91" text-anchor="middle" fill="var(--accent)" font-size="14">水面</text><text x="65" y="132" text-anchor="middle" fill="currentColor" font-size="14">水</text><circle cx="111" cy="146" r="3" fill="var(--accent)"/><text x="65" y="65" text-anchor="middle" fill="var(--extra)" font-size="14">低圧</text><text x="66" y="199" text-anchor="middle" fill="var(--extra)" font-size="14">水が止まる</text></g></svg><figcaption>青い点は開いたままの穴。左の下向き矢印は空気。右では水面の低下を誇張した。</figcaption></figure>
+<h3>閉めた直後、なぜ少し出る？</h3>
+<p>ふたを閉めた瞬間、水面の上にはまだ外と同じ圧力の空気があります。水が出た分だけ空気の体積が増えます。外から補充されないので、温度が同じなら壁の同じ面積に一秒間にぶつかる分子の数が減り、圧力が下がります。すると穴の外から押す大気のほうが、水面を押す空気より強くなります。どれだけ差がつけば水の重みを支えられるでしょう。</p>
+<h3>水深 10 cm はどれほど強く押す？</h3>
+<p>流れが止まったとき、水面から穴の高さまでの水を縦に切り出して考えます。圧力は面を垂直に押す力を面積で割った量。面積が同じなら、上下の力の差をそのまま同じ面積で割れます。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 195" role="img" aria-label="穴の高さの底面を上に押す力は、上面を下に押す力と水の重さの和。"><rect x="99" y="44" width="87" height="106" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><path d="M142 19L142 44M145.69 36.90L142 44 138.31 36.90" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="156" y="16" text-anchor="start" fill="var(--extra)" font-size="14">空気が押す</text><path d="M142 70L142 122M145.69 114.90L142 122 138.31 114.90" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="152" y="102" text-anchor="start" fill="var(--accent)" font-size="14">水の重さ</text><path d="M142 183L142 150M138.31 157.10L142 150 145.69 157.10" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="155" y="183" text-anchor="start" fill="var(--extra)" font-size="14">下の水が押す</text><path d="M88 44H75V150H88M186 150H288" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="4 2"/><text x="65" y="102" text-anchor="end" fill="currentColor" font-size="14">10 cm</text><text x="198" y="144" text-anchor="start" fill="currentColor" font-size="14">穴の高さ</text><text x="89" y="39" text-anchor="end" fill="currentColor" font-size="14">水面</text></svg><figcaption>静止した水の中に仮想の柱を取る。矢印は力の向きのみ。側面が受ける力は水平なので上下の計算に入らない。</figcaption></figure>
+<p>底面積を \(A\)（m²）、深さを \(h\)（m）、水の単位体積あたりの質量を \(\rho\)（kg/m³）とします。体積は底面積と深さの積なので、質量は \(\rho Ah\) kg です。</p>
+<h3>柱の重さを支える圧力差は？</h3><p>この質量に重力加速度 \(g\)（9.8 m/s²）を掛けた重さを、下端と上端の圧力差 \(\Delta p\)（下端の圧力から上端の圧力を引いた値、Pa）が支えます。</p>
+<div class="eq"><strong>静水圧の差を力のつり合いから求める</strong><p>密度一定で水が静止しているとき\[\Delta p\,A=\rho Ahg\]\[\Delta p=\rho gh\]面積が消えるので、容器の太さを変えても同じ深さなら差は同じ。</p></div>
+<p>水 1 m³ を 1,000 kg、深さを 0.10 m とすると、\(1000\times9.8\times0.10=980\) Pa。単位は N/m² です。穴の内側が外気とつり合うなら、水面上は外気より 980 Pa 低いだけで足ります。大気圧約 101,000 Pa のおよそ 1 % です。</p>
+<div class="eq"><strong>実験との違い</strong><p>静止時の試算では穴の水面の曲がりを無視した。実際の小穴では、水面が縮もうとする表面張力も圧力差を支える。逆に大きな穴から空気が入ると、流れが再開し得る。</p></div>
+<div class="note-test"><h3>自分で確かめる</h3><p>止まったときの水深が 5 cm なら、必要な空気の圧力低下は？　外へ流れている最中にもこのつり合いを使える？</p><details><summary>答えと考え方</summary><p>深さが半分なので 490 Pa。流出中の水には加速があり、静止した柱の力のつり合いだけでは流速は決まりません。</p></details></div>
 <p class="note-reference">根拠と続き · <a href="https://www.questacon.edu.au/sites/default/files/assets/visiting/spectacular_science_show/science_time/video_assets/activity_sheets_AS/water_AS_WA.pdf#page=1">豪州国立科学技術センターの水の実験</a> · <a href="#fluid-mechanics/hydrostatic">静水圧の求め方</a></p>
-<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/touch"><small>前の記事</small>常温の金属が冷たい</a><a href="#science-notes/tape"><small>次の記事</small>透明なテープの色</a></nav></section>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/touch"><small>前の記事</small>常温の金属が冷たい</a><a href="#science-notes/tape"><small>次の記事</small>セロハンの色</a></nav></section>
 
 <section class="chapter" id="science-notes/tape">
-<p class="note-topic">家でできる実験 · 光</p>
-<h2>透明なテープに、見る向きで変わる色が出る</h2>
-<p class="note-intro">白を表示した液晶画面を偏光サングラス越しに暗くします。その間に透明なセロハンを入れると、暗い背景に色が現れることがあります。セロハンの向きや重ねた枚数だけを変えて比べられます。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>偏光を直交させる</strong><div class="note-optics" aria-hidden="true"><i class="note-filter">↕</i><i class="note-filter">↔</i><i class="note-dark-result"></i></div><p>画面の偏光 → サングラス → 暗い</p></div>
-  <div class="note-panel"><strong>間にセロハンを斜めに入れる</strong><div class="note-optics" aria-hidden="true"><i class="note-filter">↕</i><i class="note-film">↗</i><i class="note-filter">↔</i><i class="note-color-result"></i></div><p>画面 → セロハン → サングラス → 色</p></div>
-</div>
-<figcaption>矢印は光の進行方向でなく、振動の向きやフィルターの軸を表します。右の色は模式表示で、実際の色は材料と厚さで変わります。</figcaption>
-</figure>
-<h3>透明なのに、二つの振動がずれる</h3>
-<p>光の電場は進行方向と垂直に振動します。その振動が一つの方向にそろった光を<strong>直線偏光</strong>と呼びます。偏光サングラスは通しやすい振動方向を持つので、画面の振動とその方向が直角になると暗く見えます。</p>
-<p>セロハンのように振動方向により光の進み方が異なる性質を<strong>複屈折</strong>と呼びます。セロハンを斜めにすると、入射光の振動をセロハンの二つの軸に分けられます。二成分は異なる速さでフィルムを抜け、波の山が来るタイミングがずれます。出口で重なると、サングラスを通れる振動成分が生じます。ずれは光の波長ごとに異なるので、サングラスを通過する色の配分が変わります。</p>
-<div class="eq"><strong>白い光から色を選び出す条件</strong><p>直交する偏光の間に複屈折する材料を斜めに挟むと、波長ごとに異なる量の光が通ります。材料の軸を入射光の振動方向に合わせると、この効果は弱まります。</p></div>
-<h3>まず画面とサングラスだけで試す</h3>
-<p>白い液晶画面にサングラスをかざし、レンズを回して暗くなる角度を探します。その角度のまま、セロハンを入れて回し、1枚と2枚で比較します。画面が暗くならない場合は、白色照明を背に偏光フィルム2枚を使います。透明テープは材質により色が出にくいので、セロハンでも試せます。</p>
-<p><strong>似た場面。</strong> 透明プラスチックを曲げるなどして力をかけると、複屈折の変化を偏光の間で模様として観察できる材料があります。工学で応力の分布を可視化する<strong>光弾性</strong>は、その効果を利用します。</p>
+<p class="note-topic">家で試す · 光</p><h2>真っ暗にした画面に、透明なセロハンで色が戻る</h2>
+<p class="note-intro">白を表示した液晶画面の前で偏光サングラスを回し、いちばん暗くなる向きで止めます。画面とレンズの間に透明なセロハンを入れて回すと、色が浮かぶことがあります。透明なものを一枚増やしたのに、どこから光が来たのでしょう。</p>
+<h3>レンズが通しているのは何か</h3>
+<p>光が通る場所では、電荷を押す働きである電場が振動しています。正面から見てその振動が縦一方向にそろった光を、縦の直線偏光といいます。画面からこの光が出て、レンズが横の振動だけを通すとすれば、光は遮られます。回しても暗くならない画面ではこの実験は難しくなります。</p>
+<p>セロハンには、互いに直角な二方向で光の波が進む速さが違う性質があります。これを複屈折といいます。その二方向を縦から左右に 45° 傾けます。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 164" role="img" aria-label="左では斜め二本を足すと上向き。右は左上の一本が右下に反転し、和は右向き。"><g transform="translate(3 0)"><text x="70" y="14" text-anchor="middle" fill="currentColor" font-size="14">遅れなし</text><path d="M70 25V133M11 90H129" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="3 4"/><path d="M70 90L103 57M95.37 59.41L103 57 100.59 64.63" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M70 90L37 57M39.41 64.63L37 57 44.63 59.41" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M70 90L70 24M66.31 31.10L70 24 73.69 31.10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="70" y="154" text-anchor="middle" fill="currentColor" font-size="14">合計は縦 → 暗い</text></g><g transform="translate(150 0)"><text x="70" y="14" text-anchor="middle" fill="currentColor" font-size="14">半周期の遅れ</text><path d="M70 25V133M11 90H129" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="3 4"/><path d="M70 90L103 57M95.37 59.41L103 57 100.59 64.63" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M70 90L103 123M100.59 115.37L103 123 95.37 120.59" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M70 90L136 90M128.90 86.31L136 90 128.90 93.69" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="70" y="154" text-anchor="middle" fill="currentColor" font-size="14">合計は横 → 通る</text></g></svg><figcaption>光を正面から見た一瞬。斜めの細い 2 本が成分、太い矢印が合計。横だけ通すレンズの直前で比較した。</figcaption></figure>
+<h3>斜めの一本だけ向きが変わると？</h3>
+<p>図の左で細い矢印の横と縦の長さをそれぞれ 1 目盛とします。横は右に 1、左に 1 でゼロ。縦は上に 1 ずつで合計 2。これが画面の縦振動を二方向に分けた姿です。</p>
+<p>光の波が一往復する時間を周期といいます。片方の波が半周期遅れると、もう片方が山を迎えるときに谷を迎えます。左上向きだった矢印が右下向きになるわけです。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 179" role="img" aria-label="二つの波の山が同時なら横成分ゼロ。片方を半周期遅らせると山と谷が重なる。"><g transform="translate(0 0)"><text x="10" y="15" text-anchor="start" fill="currentColor" font-size="14">遅れなし　山と山が一致</text><path d="M20 49H280" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="none"/><path d="M20 49.00 22 47.01 24 45.05 26 43.13 28 41.27 30 39.50 32 37.83 34 36.29 36 34.88 38 33.63 40 32.55 42 31.64 44 30.93 46 30.42 48 30.10 50 30.00 52 30.10 54 30.42 56 30.93 58 31.64 60 32.55 62 33.63 64 34.88 66 36.29 68 37.83 70 39.50 72 41.27 74 43.13 76 45.05 78 47.01 80 49.00 82 50.99 84 52.95 86 54.87 88 56.73 90 58.50 92 60.17 94 61.71 96 63.12 98 64.37 100 65.45 102 66.36 104 67.07 106 67.58 108 67.90 110 68.00 112 67.90 114 67.58 116 67.07 118 66.36 120 65.45 122 64.37 124 63.12 126 61.71 128 60.17 130 58.50 132 56.73 134 54.87 136 52.95 138 50.99 140 49.00 142 47.01 144 45.05 146 43.13 148 41.27 150 39.50 152 37.83 154 36.29 156 34.88 158 33.63 160 32.55 162 31.64 164 30.93 166 30.42 168 30.10 170 30.00 172 30.10 174 30.42 176 30.93 178 31.64 180 32.55 182 33.63 184 34.88 186 36.29 188 37.83 190 39.50 192 41.27 194 43.13 196 45.05 198 47.01 200 49.00 202 50.99 204 52.95 206 54.87 208 56.73 210 58.50 212 60.17 214 61.71 216 63.12 218 64.37 220 65.45 222 66.36 224 67.07 226 67.58 228 67.90 230 68.00 232 67.90 234 67.58 236 67.07 238 66.36 240 65.45 242 64.37 244 63.12 246 61.71 248 60.17 250 58.50 252 56.73 254 54.87 256 52.95 258 50.99 260 49.00 262 47.01 264 45.05 266 43.13 268 41.27 270 39.50 272 37.83 274 36.29 276 34.88 278 33.63 280 32.55" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="none"/><path d="M20 49.00 22 47.01 24 45.05 26 43.13 28 41.27 30 39.50 32 37.83 34 36.29 36 34.88 38 33.63 40 32.55 42 31.64 44 30.93 46 30.42 48 30.10 50 30.00 52 30.10 54 30.42 56 30.93 58 31.64 60 32.55 62 33.63 64 34.88 66 36.29 68 37.83 70 39.50 72 41.27 74 43.13 76 45.05 78 47.01 80 49.00 82 50.99 84 52.95 86 54.87 88 56.73 90 58.50 92 60.17 94 61.71 96 63.12 98 64.37 100 65.45 102 66.36 104 67.07 106 67.58 108 67.90 110 68.00 112 67.90 114 67.58 116 67.07 118 66.36 120 65.45 122 64.37 124 63.12 126 61.71 128 60.17 130 58.50 132 56.73 134 54.87 136 52.95 138 50.99 140 49.00 142 47.01 144 45.05 146 43.13 148 41.27 150 39.50 152 37.83 154 36.29 156 34.88 158 33.63 160 32.55 162 31.64 164 30.93 166 30.42 168 30.10 170 30.00 172 30.10 174 30.42 176 30.93 178 31.64 180 32.55 182 33.63 184 34.88 186 36.29 188 37.83 190 39.50 192 41.27 194 43.13 196 45.05 198 47.01 200 49.00 202 50.99 204 52.95 206 54.87 208 56.73 210 58.50 212 60.17 214 61.71 216 63.12 218 64.37 220 65.45 222 66.36 224 67.07 226 67.58 228 67.90 230 68.00 232 67.90 234 67.58 236 67.07 238 66.36 240 65.45 242 64.37 244 63.12 246 61.71 248 60.17 250 58.50 252 56.73 254 54.87 256 52.95 258 50.99 260 49.00 262 47.01 264 45.05 266 43.13 268 41.27 270 39.50 272 37.83 274 36.29 276 34.88 278 33.63 280 32.55" stroke="var(--extra)" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/></g><g transform="translate(0 81)"><text x="10" y="15" text-anchor="start" fill="currentColor" font-size="14">半周期の遅れ　山と谷が一致</text><path d="M20 49H280" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="none"/><path d="M20 49.00 22 47.01 24 45.05 26 43.13 28 41.27 30 39.50 32 37.83 34 36.29 36 34.88 38 33.63 40 32.55 42 31.64 44 30.93 46 30.42 48 30.10 50 30.00 52 30.10 54 30.42 56 30.93 58 31.64 60 32.55 62 33.63 64 34.88 66 36.29 68 37.83 70 39.50 72 41.27 74 43.13 76 45.05 78 47.01 80 49.00 82 50.99 84 52.95 86 54.87 88 56.73 90 58.50 92 60.17 94 61.71 96 63.12 98 64.37 100 65.45 102 66.36 104 67.07 106 67.58 108 67.90 110 68.00 112 67.90 114 67.58 116 67.07 118 66.36 120 65.45 122 64.37 124 63.12 126 61.71 128 60.17 130 58.50 132 56.73 134 54.87 136 52.95 138 50.99 140 49.00 142 47.01 144 45.05 146 43.13 148 41.27 150 39.50 152 37.83 154 36.29 156 34.88 158 33.63 160 32.55 162 31.64 164 30.93 166 30.42 168 30.10 170 30.00 172 30.10 174 30.42 176 30.93 178 31.64 180 32.55 182 33.63 184 34.88 186 36.29 188 37.83 190 39.50 192 41.27 194 43.13 196 45.05 198 47.01 200 49.00 202 50.99 204 52.95 206 54.87 208 56.73 210 58.50 212 60.17 214 61.71 216 63.12 218 64.37 220 65.45 222 66.36 224 67.07 226 67.58 228 67.90 230 68.00 232 67.90 234 67.58 236 67.07 238 66.36 240 65.45 242 64.37 244 63.12 246 61.71 248 60.17 250 58.50 252 56.73 254 54.87 256 52.95 258 50.99 260 49.00 262 47.01 264 45.05 266 43.13 268 41.27 270 39.50 272 37.83 274 36.29 276 34.88 278 33.63 280 32.55" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="none"/><path d="M20 49.00 22 50.99 24 52.95 26 54.87 28 56.73 30 58.50 32 60.17 34 61.71 36 63.12 38 64.37 40 65.45 42 66.36 44 67.07 46 67.58 48 67.90 50 68.00 52 67.90 54 67.58 56 67.07 58 66.36 60 65.45 62 64.37 64 63.12 66 61.71 68 60.17 70 58.50 72 56.73 74 54.87 76 52.95 78 50.99 80 49.00 82 47.01 84 45.05 86 43.13 88 41.27 90 39.50 92 37.83 94 36.29 96 34.88 98 33.63 100 32.55 102 31.64 104 30.93 106 30.42 108 30.10 110 30.00 112 30.10 114 30.42 116 30.93 118 31.64 120 32.55 122 33.63 124 34.88 126 36.29 128 37.83 130 39.50 132 41.27 134 43.13 136 45.05 138 47.01 140 49.00 142 50.99 144 52.95 146 54.87 148 56.73 150 58.50 152 60.17 154 61.71 156 63.12 158 64.37 160 65.45 162 66.36 164 67.07 166 67.58 168 67.90 170 68.00 172 67.90 174 67.58 176 67.07 178 66.36 180 65.45 182 64.37 184 63.12 186 61.71 188 60.17 190 58.50 192 56.73 194 54.87 196 52.95 198 50.99 200 49.00 202 47.01 204 45.05 206 43.13 208 41.27 210 39.50 212 37.83 214 36.29 216 34.88 218 33.63 220 32.55 222 31.64 224 30.93 226 30.42 228 30.10 230 30.00 232 30.10 234 30.42 236 30.93 238 31.64 240 32.55 242 33.63 244 34.88 246 36.29 248 37.83 250 39.50 252 41.27 254 43.13 256 45.05 258 47.01 260 49.00 262 50.99 264 52.95 266 54.87 268 56.73 270 58.50 272 60.17 274 61.71 276 63.12 278 64.37 280 65.45" stroke="var(--extra)" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/></g><text x="150" y="177" text-anchor="middle" fill="currentColor" font-size="14">時間 →　山から次の山までが 1 周期</text></svg><figcaption>縦はそれぞれの斜め方向の電場成分。同じ振幅で比較。実線と破線は上段で重なり、下段で正負が逆になる。</figcaption></figure>
+<div class="eq"><strong>半周期ずれた色の光</strong><p>図の右では縦が \(1-1=0\)、横が \(1+1=2\)。合計は横振動になり、レンズを通る。振動の大きさを比べた計算で、明るさを足した値ではない。</p></div>
+<h3>なぜ白のまま戻らない？</h3>
+<p>白には、周期が違うさまざまな色の光が含まれます。同じ時間の遅れでも、ある色には半周期、別の色にはそれ以外の割合になります。材料中の速さの差も色に依存します。色ごとに横振動の残り方が違うので、レンズを出た光の色の配分が変わります。</p>
+<div class="note-test"><h3>自分で確かめる</h3><p>ある色で 1 枚がちょうど半周期の遅れを作ります。同じ向きに同じ膜をもう 1 枚重ねたら、その色は通る？</p><details><summary>答えと考え方</summary><p>合計は 1 周期。波の山が再び重なり、縦振動に戻るので理想的な横向きレンズでは遮られます。他の色も同時に消えるとは限りません。</p></details></div>
 <p class="note-reference">根拠と続き · <a href="https://www2.oberlin.edu/physics/catalog/demonstrations/optics/cellophane.html">Oberlin Collegeのセロハン実験</a> · <a href="https://www.ligo.caltech.edu/LA/system/media_files/binaries/273/original/Polarizing_filters_and_light.pdf">LIGOの偏光実験と材料の観察</a></p>
 <nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/bottle"><small>前の記事</small>穴の開いたボトル</a><a href="#science-notes/moon"><small>次の記事</small>地平線の大きな月</a></nav></section>
+
 <section class="chapter" id="science-notes/moon">
-<p class="note-topic">宇宙 · 観察と測定</p>
-<h2>地平線の月は大きく見える。写真の横幅を測ると？</h2>
-<p class="note-intro">昇った直後の満月を見て「いつもの倍はある」と感じた夜でも、同じカメラで追って測ると、月の横幅はほとんど変わりません。感覚と測定値を別々に記録すると何が起きたか分かります。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>昇った直後</strong><div class="note-sky note-sky-low" aria-hidden="true"><i></i><b></b></div><p>地平線や建物のすぐ上に月がある。</p></div>
-  <div class="note-panel"><strong>高く昇ったあと</strong><div class="note-sky" aria-hidden="true"><i></i><b></b></div><p>建物から離れた空に月がある。</p></div>
-</div>
-<figcaption>左右の円は同じ直径の模式図です。<a href="https://science.nasa.gov/resource/photographing-the-moon-illusion/">NASAによる実際の比較写真</a>では、上下の高さより、左右の縁の幅に注目してください。</figcaption>
-</figure>
-<h3>カメラの倍率を固定し、画素で測る</h3>
-<p>同じ夜に、月が低いときと高いときに撮ります。同じレンズとズーム設定を使い、トリミング前の画像を同じ解像度で開きます。月の左右の縁の画素位置を取り、その差を比較します。白飛びで縁が広がる場合は露出を抑えます。特に地平線近くでは大気の屈折で上下につぶれることがあるので、今回は横幅を測ります。</p>
-<p>見かけの大きさを表す物理量が<strong>角直径</strong>です。観測者から見て月の左右の縁が作る角度で、月ではおよそ0.5°です。同じ夜でも観測者と月の距離には小さな変化があるため、厳密に同じ画素数である必要はありません。月が地平線近くで大きく感じられる現象を<strong>月の錯視</strong>と呼び、なぜそう感じるかの説明には未解決の部分があります。</p>
-<div class="eq"><strong>測定で区別できる二つの「大きさ」</strong><p>同じ夜に同じ倍率で撮ると、月の横方向の角直径はほぼ同じです。周囲の景色込みで人が感じる大きさには、これより大きな差が出ることがあります。</p></div>
-<p><strong>設計への転用。</strong> カメラで傷の大きさを比較する場合も、最初に画素の尺度を固定します。倍率を変えたり、試料の距離を変えたりした画像では、同じ欠陥でも画素数が変わります。実寸が分かる基準物を試料と同じ面に置くと、換算の基準になります。</p>
+<p class="note-topic">宇宙 · 観察</p><h2>地平線の月が倍ほど大きく見えた。写真のどこを測れば分かる？</h2>
+<p class="note-intro">月が建物のすぐ上にあるときと、同じ夜に高く昇ったとき。写真を見る前に、何倍に見えたかを書き留めてください。そのあと、元の写真で月の左右の縁を探します。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 229" role="img" aria-label="同じ直径の円が建物のすぐ上と空高くにある。左右の縁はどちらも120画素と180画素。"><g transform="translate(3 0)"><text x="70" y="14" text-anchor="middle" fill="currentColor" font-size="14">昇った直後</text><rect x="3" y="26" width="134" height="149" fill="currentColor" fill-opacity="0.04" stroke="currentColor"/><path d="M4 174V151H18V132H34V157H94V140H115V154H136V174Z" stroke="currentColor" stroke-width="1" fill="currentColor" stroke-dasharray="none"/><circle cx="70" cy="113" r="30" fill="var(--accent)"/><path d="M40 113V183M100 113V183" stroke="var(--extra)" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/><path d="M40 113H100" stroke="var(--surface)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="40" y="199" text-anchor="middle" fill="currentColor" font-size="14">120</text><text x="100" y="199" text-anchor="middle" fill="currentColor" font-size="14">180</text></g><g transform="translate(155 0)"><text x="70" y="14" text-anchor="middle" fill="currentColor" font-size="14">高く昇った後</text><rect x="3" y="26" width="134" height="149" fill="currentColor" fill-opacity="0.04" stroke="currentColor"/><path d="M4 174V151H18V132H34V157H94V140H115V154H136V174Z" stroke="currentColor" stroke-width="1" fill="currentColor" stroke-dasharray="none"/><circle cx="70" cy="62" r="30" fill="var(--accent)"/><path d="M40 62V183M100 62V183" stroke="var(--extra)" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/><path d="M40 62H100" stroke="var(--surface)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="40" y="199" text-anchor="middle" fill="currentColor" font-size="14">120</text><text x="100" y="199" text-anchor="middle" fill="currentColor" font-size="14">180</text></g><text x="150" y="223" text-anchor="middle" fill="currentColor" font-size="14">横の位置（画素）　両方とも幅 60</text></svg><figcaption>同じ倍率の模式図。横位置の原点をそろえて並べた。破線は月の左右の縁から下ろした線。</figcaption></figure>
+<h3>月の位置がずれていても比べられる？</h3>
+<p>画像を作る小さなマスが画素です。左端から数えた月の右の縁の位置から、左の縁の位置を引きます。月の中心が画面のどこに移動しても、この差で横幅を比べられます。レンズの端では像がゆがむので、両方とも中央付近で撮ります。</p>
+<div class="eq"><strong>撮影条件を固定した横幅の比</strong><p>同じレンズ、ズーム、画像サイズで撮り、切り抜きや拡大はしない。図では両方 60 画素。別の撮影例で低い月の両端が 120 と 180、高い月が 300 と 361 なら、低い月は高い月の\[\frac{180-120}{361-300}=\frac{60}{61}\approx0.98\]倍。倍ほどに感じた差は画像には現れていない。</p></div>
+<h3>なぜ縦の長さを使わない？</h3>
+<p>月が低いと、空気の層で光が曲がり、月の下端のほうが上端より強く持ち上がって見えることがあります。上下につぶれた影響を避けるため、横を測ります。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 134" role="img" aria-label="観測者から月の左右の縁へ向けた視線の開きが角直径。"><circle cx="25" cy="70" r="6" fill="var(--accent)"/><circle cx="249" cy="70" r="41" fill="currentColor"/><path d="M25 70L241.5 29.7M25 70L241.5 110.3" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M90 58Q94 70 90 82" stroke="var(--extra)" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="42" y="101" text-anchor="middle" fill="currentColor" font-size="14">観測者</text><text x="130" y="75" text-anchor="middle" fill="var(--extra)" font-size="14">角直径</text><text x="249" y="75" text-anchor="middle" fill="var(--surface)" font-size="14">月</text><text x="238" y="18" text-anchor="middle" fill="currentColor" font-size="14">左の縁</text><text x="238" y="131" text-anchor="middle" fill="currentColor" font-size="14">右の縁</text></svg><figcaption>上から見た二本の視線。角度を見やすく誇張した。実際の月の角直径は約 0.5°。</figcaption></figure>
+<p>月の左右の縁を見るために視線を振る角度が角直径です。小さな角度では、同じカメラ設定で画像の幅はこの角度にほぼ比例します。写真からはこの角度の違いを調べられます。</p>
+<div class="eq"><strong>月の錯視で分かっている範囲</strong><p>同じ夜に角直径がほとんど変わらなくても、地平線の月は大きく感じられる。なぜそう感じるかは完全には解明されていない。写真で原因までは決まらない。</p></div>
+<div class="note-test"><h3>自分で確かめる</h3><p>低い月の写真だけを縦横とも 2 倍に拡大して測ると幅 120 画素、高い月は元画像で 60 画素。どちらの角直径が大きい？</p><details><summary>答えと考え方</summary><p>低い月を元の尺度に戻すと \(120/2=60\) 画素。同じ撮影条件なら差は読み取れません。部品の傷を画像で比べるときも、拡大率をそろえてから幅を比べます。</p></details></div>
 <p class="note-reference">根拠 · <a href="https://science.nasa.gov/solar-system/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/">NASAによる月の錯視と仮説の整理</a></p>
-<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/tape"><small>前の記事</small>透明なテープの色</a><a href="#science-notes/satellites"><small>次の記事</small>人工衛星とレーザー通信</a></nav></section>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/tape"><small>前の記事</small>セロハンの色</a><a href="#science-notes/satellites"><small>次の記事</small>人工衛星とレーザー通信</a></nav></section>
 
 <section class="chapter" id="science-notes/satellites">
-<p class="note-topic">最近の人工衛星 · 通信と光学</p>
-<h2>なぜ人工衛星を何十機もまとめて打ち上げるのか</h2>
-<p class="note-intro">ESAの2026年版統計では、2025年の世界の打ち上げは300回超。軌道に入った新規ペイロード（衛星などの搭載物）は4,000超でした。この二つは別の数です。2026年9月には、SpaceXが通信サービス向けのStarlink V3を最初の1回で26機展開したと発表しました。</p>
-<h3>目的によって、衛星が運ぶものは違う</h3>
-<dl class="note-definitions">
-  <div><dt>通信</dt><dd>利用者のデータを中継します。Starlinkのような低軌道の通信衛星は空を横切るので、1機が去る前に別の衛星へ通信を引き継ぎます。多くの衛星で空の見える範囲と通信容量を確保します。</dd></div>
-  <div><dt>地球観測</dt><dd>地表を繰り返し測ります。例としてESAのSentinel-1は自ら電波を送って反射を測るレーダー衛星で、夜間や雲があるときも海氷・洪水・地表の変化を調べられます。</dd></div>
-  <div><dt>測位・時刻</dt><dd>GPSなどは衛星の位置と信号を出した時刻を送ります。受信機は複数の信号を使って位置と自分の時計のずれを推定します。</dd></div>
-</dl>
-<p>同じサービスを複数機で担う衛星群を<strong>コンステレーション</strong>と呼びます。一度に同じ衛星群へ送る便もあれば、別の事業者の衛星を一つのロケットに同乗させる<strong>ライドシェア</strong>もあります。ESAは両方を、1回あたりの搭載数が増えた要因に挙げています。4,000超という数字は世界の新規搭載物の総数で、通信衛星だけの内訳や稼働中の衛星数ではありません。</p>
-<h3>地上局の上まで、通信を宇宙で渡す</h3>
-<figure class="note-figure">
-<div class="note-relay" role="img" aria-label="利用者から衛星Aへ電波、衛星Aから衛星Bへレーザー、衛星Bから地上局へ電波で通信を中継する。">
-  <div class="note-relay-space"><span>衛星 A</span><i>⟶ レーザー ⟶</i><span>衛星 B</span></div>
-  <div class="note-relay-radio"><span>↑ 電波</span><span>↓ 電波</span></div>
-  <div class="note-relay-ground"><span>利用者の端末</span><span>地上局</span></div>
-</div>
-<figcaption>衛星間に光の経路を持つネットワークの一例。衛星Aから利用可能な地上局が見えない区間でも、別の衛星を介して通信を渡せます。</figcaption>
-</figure>
-<p>レーザーの細いビームは、光を相手の受光口の方向に集中させられます。ただし方向が少しずれるだけで相手を外します。実際の光通信端末では、まず予測した軌道からおおよその方向へ向け、相手の光信号を探し、検出した光の位置を使って向きを微調整し続けます。NASAはこの三段階を<strong>指向・捕捉・追尾</strong>と整理しています。</p>
-<p>たとえば距離 \(D\) が1,000 kmの衛星間リンクを考えます。狙いの角度の誤差を \(\delta\theta\)（ラジアン）、受信側の距離で測ったビーム中心の横ずれを \(s\)（m）とします。小さな角度では、横ずれは距離と角度の積になります。</p>
-<div class="eq"><strong>細いビームを遠くへ向けたときの角度誤差</strong>\[s \simeq D\,\delta\theta\]\[s=10^6\,\mathrm m \times 10^{-5} = 10\,\mathrm m\]<p>10マイクロラジアンずれたとする幾何学上の例です。実機のビーム幅や許容誤差を示す値ではありません。</p></div>
-<p><strong>設計で見る点。</strong> 必要な受光量は送信出力だけでなく、ビームの広がり、受光口の大きさ、姿勢の揺れで変わります。地上へ光で下ろす場合は雲が遮ることもあり、真空中の衛星間リンクと同じ前提は使えません。プリンターの光学系でも、光源単体の出力と、相手の面に実際に届いた量を分ける点は共通です。</p>
-<p class="note-reference">根拠 · <a href="https://www.esa.int/media/payloads-and-objects-2026-space-environment-report">ESAの2026年版打ち上げ統計</a> · <a href="https://starlink.com/sb/updates">Starlink公式のV3展開記録</a> · <a href="https://www.esa.int/media/copernicus-sentinel-1-radar-vision-for-copernicus">ESAのSentinel-1</a> · <a href="https://www.nasa.gov/wp-content/uploads/2026/05/9-soa-comm-2025-final.pdf#page=30">NASAの衛星間光通信技術レビュー</a> · <a href="https://link.springer.com/article/10.12942/lrr-2003-1">AshbyによるGPSの解説</a></p>
+<p class="note-topic">宇宙 · 通信設計</p><h2>衛星を大量に打ち上げて、なぜ隣の衛星を狙うのか</h2>
+<p class="note-intro">欧州宇宙機関（ESA）の 2026 年版の集計によると、2025 年に世界で打ち上げは 300 回超、軌道に入った新しい搭載物は 4,000 個超。ロケットと衛星が一対一なら、こんなに数は離れません。</p>
+<h3>同じ仕事をする衛星を何機も用意する理由は？</h3>
+<p>地球に近い軌道を回る通信衛星は、地上の利用者から見ると空を横切ります。山の向こうに沈めば、その衛星とは通信できません。今の衛星と次の衛星の両方が見えているうちに通信相手を交代できるよう、多数の衛星を軌道上に配置します。こうして一つのサービスを担う衛星群をコンステレーションと呼びます。</p>
+<div class="eq"><strong>打ち上げ回数と機数の違い</strong><p>たとえば 2025 年、地上の受信機が自分の位置を求めるための信号を送る欧州の Galileo 衛星 2 機が、ロケット 1 機で打ち上げられた。こうした同じ衛星群の仲間をまとめて運ぶ便も、別々の事業者が相乗りする便もある。4,000 個超は新たな搭載物全体の数。通信衛星だけの数も、現在の稼働数もこの数字からは出せない。</p></div>
+<p>地球観測では同じ場所を次に見られるまでの待ち時間が問題になります。たとえば Sentinel-1 は自分で電波を送り、反射を測るレーダーを使います。雲や夜間の暗さがあっても洪水の範囲を調べられます。何機をどこに置くかは、通信をつなぎ続けたいのか、地上の変化を何時間おきに知りたいのかで変わります。</p>
+<h3>海の上から地上のネットワークへどう戻す？</h3>
+<p>船から衛星 A が見えても、インターネットへの出入口となる地上局が A から見えるとは限りません。図の破線のように地球が邪魔をします。そこで A から別の衛星 B へ、細く絞ったレーザー光でデータを渡します。衛星インターネットの Starlink が使っている技術です。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 202" role="img" aria-label="利用者から衛星Aへ上がり、衛星Bに光で渡して地上局へ下りる。Aから地上局への直線は地球を通る。"><path d="M5 182Q150 0 295 182" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M53 47L272 155" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><g transform="translate(53 47)"><rect x="-10" y="-9" width="20" height="18" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="-30" y="-6" width="17" height="12" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="13" y="-6" width="17" height="12" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><path d="M-13 0H-10M10 0H13" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/></g><g transform="translate(247 47)"><rect x="-10" y="-9" width="20" height="18" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="-30" y="-6" width="17" height="12" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="13" y="-6" width="17" height="12" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><path d="M-13 0H-10M10 0H13" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/></g><path d="M28 156L50 60M44.81 66.09L50 60 52.02 67.74" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M86 47L212 47M204.90 43.31L212 47 204.90 50.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M250 60L272 150M273.90 142.23L272 150 266.73 143.98" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="53" y="21" text-anchor="middle" fill="currentColor" font-size="14">衛星 A</text><text x="247" y="21" text-anchor="middle" fill="currentColor" font-size="14">衛星 B</text><text x="150" y="37" text-anchor="middle" fill="var(--extra)" font-size="14">レーザー</text><text x="64" y="111" text-anchor="middle" fill="var(--accent)" font-size="14">電波</text><text x="235" y="111" text-anchor="middle" fill="var(--accent)" font-size="14">電波</text><text x="150" y="142" text-anchor="middle" fill="currentColor" font-size="14">破線は地球を貫く</text><text x="150" y="163" text-anchor="middle" fill="currentColor" font-size="14">直接は届かない</text><text x="34" y="197" text-anchor="middle" fill="currentColor" font-size="14">利用者</text><text x="264" y="197" text-anchor="middle" fill="currentColor" font-size="14">地上局</text></svg><figcaption>地球の断面。実線を左下から追う。衛星間は光、地上との間は電波を使う経路の一例。高さと距離は模式的。</figcaption></figure>
+<h3>ほんの少し向きが違うと、どこまで外れる？</h3>
+<p>光を狭い範囲に集めると、遠くまで光を届けやすい反面、相手の位置で光の中心がずれると受け取れる量が減ります。送信側から狙った方向に測る距離を \(D\)、その先での横ずれを \(s\)（ともに m）、方向の誤差を \(\theta\) とします。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 169" role="img" aria-label="同じ角度のずれが500 km先で5 m、1000 km先で10 mとなる。"><text x="150" y="17" text-anchor="middle" fill="currentColor" font-size="14">同じ角度のずれを拡大</text><path d="M19 119H267" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/><path d="M19 119L267 39" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="none"/><path d="M143 79V119M267 39V119" stroke="var(--extra)" stroke-width="3" fill="none" stroke-dasharray="none"/><circle cx="19" cy="119" r="3" fill="var(--accent)"/><text x="154" y="106" text-anchor="start" fill="var(--extra)" font-size="14">5 m</text><text x="258" y="78" text-anchor="end" fill="var(--extra)" font-size="14">10 m</text><text x="83" y="74" text-anchor="middle" fill="var(--accent)" font-size="14">実際の向き</text><text x="28" y="141" text-anchor="middle" fill="currentColor" font-size="14">送信</text><text x="143" y="141" text-anchor="middle" fill="currentColor" font-size="14">500 km</text><text x="264" y="141" text-anchor="middle" fill="currentColor" font-size="14">1,000 km</text><text x="150" y="164" text-anchor="middle" fill="currentColor" font-size="14">破線は狙った方向</text></svg><figcaption>破線と実線の開き角は一定。距離が 2 倍になると縦の辺も 2 倍。縦と横の縮尺は異なる。</figcaption></figure>
+<p>円の中心で測る角度を、円弧の長さを半径で割った値で表す単位がラジアンです。ごく小さな角度では、半径 \(D\) の円弧と図の縦の辺はほぼ同じ長さです。そこで直角三角形の縦横比を角度そのもので近似できます。</p>
+<div class="eq"><strong>照準のずれと距離</strong><p>直角三角形の縦の辺を横の辺で割った値が、左端の角の正接（\(\tan\theta\)）。角度をラジアンで表し、1 より十分小さいとき\[\frac{s}{D}=\tan\theta\approx\theta\]10 マイクロラジアンは \(10^{-5}\) ラジアン。1,000 km は \(10^6\) m なので\[s\approx10^6\times10^{-5}\,\mathrm m=10\,\mathrm m\]</p></div>
+<p>この 10 m は中心のずれです。光の広がりや受光部の寸法が分からなければ、通信が途切れるかは決まりません。実際には予測位置に向け、相手から来た光を探し、検出した位置をもとに向きを直し続けます。これが指向・捕捉・追尾です。</p>
+<div class="note-test"><h3>自分で確かめる</h3><p>距離 2,000 km でも横ずれを 10 m 以内に抑えたい。角度の誤差をどこまで小さくする？</p><details><summary>答えと考え方</summary><p>距離は 2 倍なので角度は半分。\(10/(2\times10^6)=5\times10^{-6}\) ラジアン、約 5 マイクロラジアンです。実機の仕様値ではありません。</p></details></div>
+<p class="note-reference">根拠 · <a href="https://www.esa.int/media/payloads-and-objects-2026-space-environment-report">ESAの2026年版打ち上げ統計</a> · <a href="https://www.esa.int/Newsroom/Press_Releases/Galileo_s_first_Ariane_6_launch_strengthens_European_resilience">ESAのGalileo打ち上げ記録</a> · <a href="https://starlink.com/sb/technology">Starlinkの衛星間レーザー</a> · <a href="https://www.esa.int/media/copernicus-sentinel-1-radar-vision-for-copernicus">ESAのSentinel-1</a> · <a href="https://www.nasa.gov/wp-content/uploads/2026/05/9-soa-comm-2025-final.pdf#page=30">NASAの衛星間光通信技術レビュー</a></p>
 <nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/moon"><small>前の記事</small>地平線の大きな月</a><a href="#science-notes/heat-pump"><small>次の記事</small>電気の3倍の熱</a></nav></section>
 
 <section class="chapter" id="science-notes/heat-pump">
-<p class="note-topic">生活・技術 · 熱の収支</p>
-<h2>電気を1 kWh使い、部屋に熱を3 kWh入れる</h2>
-<p class="note-intro">暖房エアコンと電気ヒーターに、同じ電力量を入れます。エアコンは外気からも熱を運び込むので、条件次第でヒーターより多くの熱を室内へ渡せます。</p>
-<figure class="note-figure">
-<div class="note-balance" role="img" aria-label="外気からの熱2キロワット時と、電気で加えた仕事1キロワット時を合わせ、部屋へ熱3キロワット時を渡す。">
-  <span>外気から<br><strong>熱 2 kWh</strong></span>
-  <span>電源から<br><strong>仕事 1 kWh</strong></span>
-  <i aria-hidden="true">⟶</i>
-  <span class="note-balance-out">室内へ<br><strong>熱 3 kWh</strong></span>
-</div>
-<figcaption>同じ運転時間でのエネルギー収支。暖房の成績係数が3で、図の外に熱が逃げる効果を省いた計算例です。</figcaption>
-</figure>
-<h3>外気より冷たい場所を、室外機に作る</h3>
-<p>冷媒は装置を循環して熱を運ぶ流体です。暖房時には低圧の冷媒を外気より低い温度で蒸発させ、室外側で外気から熱を受け取ります。その蒸気を圧縮機で圧縮すると、室内側で放熱できる高い温度・圧力になります。室内側で冷媒は熱を渡して凝縮し、膨張弁で減圧されて室外側へ戻ります。外が室内より寒くても、外気と直接熱を交換する相手は、外気よりさらに冷たい冷媒です。</p>
-<p>同じ時間内に室内へ渡る熱を \(Q_{\mathrm{room}}\)、外気から受け取る熱を \(Q_{\mathrm{outside}}\)、装置に投入する仕事を \(W\) とし、いずれも正の量を kWh で数えます。定常運転で装置内部へのエネルギー蓄積と図にない放熱を省くと、入ったエネルギーの和が出る熱になります。暖房で消費電力に対し何倍の熱を渡すかを<strong>成績係数（COP）</strong>といいます。</p>
-<div class="eq"><strong>暖房のエネルギー収支と成績係数</strong>\[Q_{\mathrm{room}}=Q_{\mathrm{outside}}+W\]\[\mathrm{COP}=\frac{Q_{\mathrm{room}}}{W}\]<p>COPが3、投入が1 kWhなら、室内への3 kWhのうち2 kWhが外気に由来します。この値は機種や運転条件で変わります。</p></div>
-<p><strong>設計への転用。</strong> 冷却が目的の<a href="#science-notes/dew">チラー</a>では、部品から取り去った熱と、装置が周囲へ捨てる熱を分けます。消費電力も加わるので、チラー本体を熱がこもる場所に置くと、冷やす対象以外の部分にはその熱が残ります。</p>
+<p class="note-topic">生活 · エネルギー</p><h2>1 kWh の電気で部屋に 3 kWh の熱。残りの 2 はどこから？</h2>
+<p class="note-intro">外は 5 ℃、部屋は 20 ℃。窓を開ければ部屋が冷えるのに、暖房エアコンはその外気から熱をもらいます。室外機で空気に触れている相手の温度を考えてみましょう。</p>
+<h3>5 ℃ の空気から熱を受け取れるのは何度の物体？</h3>
+<p>装置の中を巡って熱を運ぶ物質を冷媒といいます。たとえば冷媒が −5 ℃ なら、5 ℃ の外気のほうが 10 ℃ 高いので、熱は外気から冷媒へ移ります。冷媒はこの熱を受け取って蒸発します。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 199" role="img" aria-label="外気5度からマイナス5度の冷媒に熱が入り、圧縮で40度になって室内20度に熱を渡す。"><text x="150" y="16" text-anchor="middle" fill="currentColor" font-size="14">暖房中の温度の例</text><text x="46" y="55" text-anchor="middle" fill="currentColor" font-size="14">外気 5 ℃</text><text x="252" y="55" text-anchor="middle" fill="currentColor" font-size="14">室内 20 ℃</text><path d="M40 66L40 114M43.69 106.90L40 114 36.31 106.90" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="22" y="95" text-anchor="middle" fill="var(--accent)" font-size="14">熱</text><path d="M257 114L257 66M253.31 73.10L257 66 260.69 73.10" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="277" y="95" text-anchor="middle" fill="var(--extra)" font-size="14">熱</text><text x="48" y="135" text-anchor="middle" fill="var(--accent)" font-size="14">冷媒 −5 ℃</text><text x="251" y="135" text-anchor="middle" fill="var(--extra)" font-size="14">冷媒 40 ℃</text><path d="M92 116L206 116M198.90 112.31L206 116 198.90 119.69" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="150" y="106" text-anchor="middle" fill="currentColor" font-size="14">圧縮する</text><path d="M250 144V164H45V144" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><path d="M144 164L100 164M107.10 167.69L100 164 107.10 160.31" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="150" y="189" text-anchor="middle" fill="currentColor" font-size="14">圧力を下げて戻す</text></svg><figcaption>上下の矢印が熱、左右が冷媒の移動。温度は各場所の例で、図の高さは温度を表さない。</figcaption></figure>
+<p>そのままの冷媒では部屋を暖められません。そこで電気を使って冷媒の蒸気を圧縮します。蒸気を押し縮める力と押した距離の積に相当するエネルギーが蒸気に移ります。これが圧縮の仕事です。熱が逃げる間もなく圧縮すると蒸気の温度が上がり、40 ℃ なら今度は部屋へ熱を渡せます。熱を渡して液体になった冷媒は、弁で圧力を下げると一部が蒸発し、温度が下がります。こうして次の熱を受け取れます。</p>
+<h3>一周したあと、装置の中にどれだけ残る？</h3>
+<p>運転が安定して装置内のエネルギーが増減しない 1 時間を切り取ります。1 kW の電力を 1 時間使うと 1 kWh。これは電気にも熱にも使えるエネルギーの単位です。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 168" role="img" aria-label="外気から2、電源から1の計3キロワット時が室内へ。"><text x="87" y="18" text-anchor="middle" fill="var(--accent)" font-size="14">外気 2 kWh</text><text x="230" y="18" text-anchor="middle" fill="var(--extra)" font-size="14">電気 1 kWh</text><rect x="30" y="28" width="160" height="30" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="190" y="28" width="80" height="30" fill="var(--extra)" fill-opacity="0.18" stroke="var(--extra)"/><path d="M110 28V58" stroke="var(--accent)" stroke-width="1.6" fill="none" stroke-dasharray="none"/><path d="M150 65L150 95M153.69 87.90L150 95 146.31 87.90" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="30" y="101" width="240" height="30" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><path d="M110 101V131M190 101V131" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><text x="150" y="155" text-anchor="middle" fill="currentColor" font-size="14">室内へ 3 kWh</text></svg><figcaption>同じ時間に出入りするエネルギー。横 1 区画は 1 kWh。上の二つを合わせると下と同じ長さになる。</figcaption></figure>
+<p>装置に入った電気のエネルギーを \(W\)、外気から受け取った熱を \(Q\)、室内に渡した熱を \(H\) とします。どれも図の方向を正にして kWh で数えます。ほかの場所への放熱を無視します。</p>
+<div class="eq"><strong>熱力学の第一法則を装置全体に適用</strong><p>蓄えの変化は入った分から出た分を引いたもの。\[0=Q+W-H\]\[H=Q+W\]室内へ 3 kWh、電気から 1 kWh なら、外気からは \(3-1=2\) kWh。</p></div>
+<h3>カタログの「3」は何を割った値？</h3>
+<p>同じ電気でどれだけ室内に熱を渡せたかを知りたいので、室内への熱を電気の投入量で割ります。これが暖房の成績係数です。</p>
+<div class="eq"><strong>暖房の成績係数（COP）</strong><p>同じ時間の量を比べると単位が消える。\[\mathrm{COP}=\frac{H}{W}=\frac{3}{1}=3\]外気から運んだ熱も分子に含むので 1 を超え得る。外気温や運転条件で値は変わる。</p></div>
+<div class="note-test"><h3>自分で確かめる</h3><p>同じ収支で、冷却装置が部品から 4 kWh を取り去り、電気を 1 kWh 消費しました。放熱側が室内にあれば、そこから部屋に出る熱は？</p><details><summary>答えと考え方</summary><p>放熱側からは 5 kWh。冷やす部品まで同じ室内にある場合、部屋から 4 kWh を引き、5 kWh を戻すため、装置による室内全体の正味の増加は 1 kWh です。</p></details></div>
 <p class="note-reference">根拠と続き · <a href="https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/hvac_guide.pdf#page=25">米国エネルギー省の冷媒サイクルとCOPの解説</a> · <a href="#thermal-physics/energy">熱力学の第一法則</a></p>
-<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/satellites"><small>前の記事</small>人工衛星とレーザー通信</a><a href="#science-notes/decoupling"><small>次の記事</small>数mmの配線と電源</a></nav></section>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/satellites"><small>前の記事</small>人工衛星とレーザー通信</a><a href="#science-notes/decoupling"><small>次の記事</small>配線と瞬間的な電圧降下</a></nav></section>
+
 <section class="chapter" id="science-notes/decoupling">
-<p class="note-topic">産業用プリンター · 電源回路</p>
-<h2>コンデンサーの容量が同じでも、置き場所で効きが変わる</h2>
-<p class="note-intro">ヘッド駆動回路のICが急に電流を取り始めたとします。電源の出力端子で電圧が安定していても、離れたICの電源ピンでは、立ち上がりの短い間に電圧が落ちることがあります。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>電源のそばに置く</strong><div class="note-loop note-loop-wide"><span>コンデンサー</span><span>IC</span></div><p>電流の往路と戻りが長い。</p></div>
-  <div class="note-panel"><strong>ICのそばに置く</strong><div class="note-loop"><span>コンデンサー</span><span>IC</span></div><p>電源ピンと接地側へ短くつなぐ。</p></div>
-</div>
-<figcaption>電流変化の直後に、コンデンサーからICへ電流が回る経路の概念図です。上辺が電源側、下辺が戻り側です。戻り側の接続も短くします。</figcaption>
-</figure>
-<h3>数ナノ秒の間に電圧を使うのは、どの部分か</h3>
-<p>配線と戻り経路には、周囲に磁場を作るために急な電流変化を妨げる性質があり、<strong>インダクタンス</strong>で表します。回路の近くに置く<strong>デカップリングコンデンサー</strong>は、電源と接地の間に接続する局所的な電荷の蓄えです。ICが電流を急に取り始めると、遠い電源からの電流が追いつくまで、電荷の一部を近くから出せます。配線が長い場合や戻りが遠回りする場合は、コンデンサーからICへの経路にもインダクタンスが加わります。</p>
-<p>電流経路のインダクタンスを \(L\)（H）、そこを流れる電流の時間変化率を \(\mathrm di/\mathrm dt\)（A/s）、インダクタンス両端の電圧を \(v_L\)（V）とします。説明用に、\(L=5\) nHの経路で電流が2 nsの間に0.20 A増える場合を比べます。</p>
-<div class="eq"><strong>電流が急変するときのインダクタンス両端の電圧</strong>\[v_L=L\frac{\mathrm di}{\mathrm dt}\]\[v_L=(5\times10^{-9}\,\mathrm H)\frac{0.20\,\mathrm A}{2\times10^{-9}\,\mathrm s}=0.50\,\mathrm V\]<p>この経路に仮定した電流変化を与えた場合の寄与です。実際のピン電圧には、電源応答、容量、コンデンサー内部の抵抗やインダクタンス、回路の共振も効きます。</p></div>
-<h3>観測点は電源の端子か、負荷の足元か</h3>
-<p>設計レビューではコンデンサーとICの距離のほか、接地へ戻る経路を板のレイアウトで追います。測定では負荷が切り替わる時刻を基準に、ICの電源ピンと近くの接地との間を観測します。長いプローブの接地リードは、測る側に余分なループを作って波形を変え得ます。帯域と測定方法をそろえて比較します。</p>
-<p><strong>似た場面。</strong> モーターの大電流スイッチングでも、瞬間に電流がどこを回るかを同じように追います。電源装置の定格や配線の直流抵抗だけでは、切替時の波形は決まりません。</p>
+<p class="note-topic">産業用プリンター · 電源回路</p><h2>3.3 V を供給したのに、なぜ手元で 2.8 V になる？</h2>
+<p class="note-intro">印刷ヘッドを駆動する集積回路（IC）の中で、多数のスイッチが一斉に入る瞬間を考えます。電荷を蓄えておく部品、コンデンサーの両端はほぼ 3.3 V。それでも、配線の反対側にある IC の両端は、一瞬 2.8 V まで下がり得ます。途中の 0.5 V はどこにかかったのでしょう。</p>
+<h3>行きだけを短くしてもよいか</h3>
+<p>ごく短い間、必要な電流をコンデンサーが引き受けるとします。図の左の＋から右の IC に入り、下の線を通って左の−へ戻るまでを指でたどってください。こうして電源の急な変動を抑える部品をデカップリングコンデンサーと呼びます。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 232" role="img" aria-label="左のコンデンサーから右のICへ上を進み下を戻る。下段は往復とも短い。"><g transform="translate(0 3)"><text x="6" y="15" text-anchor="start" fill="var(--accent)" font-size="14">配置 A　遠い側から供給</text><path d="M52 53V33H244V40M244 74V82H52V62M40 53h24M40 62h24" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="none"/><path d="M61 33L218 33M210.90 29.31L218 33 210.90 36.69" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M218 82L61 82M68.10 85.69L61 82 68.10 78.31" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="226" y="40" width="36" height="34" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><text x="244" y="62" text-anchor="middle" fill="currentColor" font-size="14">IC</text><text x="34" y="50" text-anchor="end" fill="currentColor" font-size="14">＋</text><text x="34" y="73" text-anchor="end" fill="currentColor" font-size="14">−</text><text x="274" y="39" text-anchor="middle" fill="currentColor" font-size="14">＋</text><text x="274" y="87" text-anchor="middle" fill="currentColor" font-size="14">−</text><text x="52" y="103" text-anchor="middle" fill="currentColor" font-size="14">蓄える側</text><text x="244" y="103" text-anchor="middle" fill="currentColor" font-size="14">使う側</text></g><g transform="translate(0 121)"><text x="6" y="15" text-anchor="start" fill="var(--extra)" font-size="14">配置 B　手元から供給</text><path d="M158 53V33H244V40M244 74V82H158V62M146 53h24M146 62h24" stroke="var(--extra)" stroke-width="2.5" fill="none" stroke-dasharray="none"/><path d="M167 33L218 33M210.90 29.31L218 33 210.90 36.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M218 82L167 82M174.10 85.69L167 82 174.10 78.31" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><rect x="226" y="40" width="36" height="34" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><text x="244" y="62" text-anchor="middle" fill="currentColor" font-size="14">IC</text><text x="140" y="50" text-anchor="end" fill="currentColor" font-size="14">＋</text><text x="140" y="73" text-anchor="end" fill="currentColor" font-size="14">−</text><text x="274" y="39" text-anchor="middle" fill="currentColor" font-size="14">＋</text><text x="274" y="87" text-anchor="middle" fill="currentColor" font-size="14">−</text><text x="158" y="103" text-anchor="middle" fill="currentColor" font-size="14">蓄える側</text><text x="244" y="103" text-anchor="middle" fill="currentColor" font-size="14">使う側</text></g></svg><figcaption>同じ縮尺の基板を上から見た模式図。短い平行線の組がコンデンサー。矢印は電流の向き。左右それぞれの＋端子と−端子の間で電圧を測る。</figcaption></figure>
+<p>一周の経路を変えると、同じ電流でも周りにできる磁場が変わります。行きと戻りを近づけると、逆向きの電流が作る磁場が輪の外で打ち消し合いやすくなります。部品が近くても戻りが遠回りなら、狙った効果を得られるとは限りません。</p>
+<h3>配線に電圧が必要になるのはいつか</h3>
+<p>まっすぐな線に見える配線でも、電流が増すと周囲の磁場が強くなります。輪を貫く磁場のうち、面に垂直な成分を面積にわたって足した量が磁束です。図では紙の奥向きを正に取ります。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 142" role="img" aria-label="時計回りの電流が強まると紙の奥向きの磁束が増し、反時計回りに誘導する。"><text x="150" y="16" text-anchor="middle" fill="currentColor" font-size="14">電流が増える瞬間</text><path d="M42 43H258V109H42Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><path d="M86 43L200 43M192.90 39.31L200 43 192.90 46.69" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="150" y="35" text-anchor="middle" fill="var(--accent)" font-size="14">電流</text><text x="75" y="80" text-anchor="middle" fill="var(--accent)" font-size="19">×</text><text x="112" y="80" text-anchor="middle" fill="var(--accent)" font-size="19">×</text><text x="149" y="80" text-anchor="middle" fill="var(--accent)" font-size="19">×</text><text x="186" y="80" text-anchor="middle" fill="var(--accent)" font-size="19">×</text><text x="223" y="80" text-anchor="middle" fill="var(--accent)" font-size="19">×</text><path d="M88 109L202 109M194.90 105.31L202 109 194.90 112.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="150" y="131" text-anchor="middle" fill="var(--extra)" font-size="14">誘導起電力の向き</text></svg><figcaption>輪を上から見る。×は紙の奥へ向かう磁場。下辺を右に進む橙の矢印は電流を増やす変化に逆らう向き。別の電流が同時に流れるという意味ではない。</figcaption></figure>
+<p>導線を流れる電流は周囲に磁場を作ります。右手の親指以外の 4 本の指を電流に沿って丸めると、親指が輪の中央の磁場の向きを示します。これは右ねじの法則です。</p>
+<h3>なぜ電流の増加を妨げる？</h3>
+<p>磁束が変わると、電荷を輪に沿って動かそうとする作用が生じます。その一周分を電圧で表したものが誘導起電力です。時計回りを正とすると、磁束が増す間は負。電流を増やすには、その分を供給側が余計に負担します。</p>
+<div class="eq"><strong>ファラデーの電磁誘導の法則とレンツの法則</strong><p>一巻きの固定した輪で、時間幅 \(\Delta t\)（秒）に磁束が \(\Delta\Phi\)（ウェーバ、V·s）だけ変わると、平均の誘導起電力 \(\mathcalE\)（V）は\[\mathcalE=-\frac{\Delta\Phi}{\Delta t}\]変化量は終値から初値を引く。負号は磁束の変化に逆らう向き。</p></div>
+<h3>一周の違いを何で比べるか</h3>
+<p>同じ経路で、電流の増分 \(\Delta I\)（A）に磁束の増分が比例すると仮定します。電流を 1 A 増やすのにどれだけ磁束が増えるかを表す係数がインダクタンス \(L\)（H、ヘンリー）です。外部の磁場の変化は省きます。</p>
+<p>配線の行きと戻りを合わせた電圧降下 \(U\)（V）は、誘導起電力を打ち消す分です。先ほどの負号がもう一度反転します。</p>
+<div class="eq"><strong>自己誘導による平均電圧降下</strong><p>比例関係を代入すると\[\Delta\Phi=L\Delta I\]\[U=-\mathcalE=L\frac{\Delta I}{\Delta t}\]1 H は 1 V·s/A。電流が一定の割合で変わる間は瞬間の値もこの平均に等しい。</p></div>
+<h3>同じ 0.20 A でも、いつ電圧が戻る？</h3>
+<p>両配置で電流を 2 ns かけて直線的に 0 A から 0.20 A へ増やし、その後は一定にします。A は 5 nH、B は 1 nH と仮定します。図の長さから読み取った値ではありません。n は 10 億分の 1。nH と ns の両方に付くので割ると消えます。</p>
+<div class="eq"><strong>増加中の 2 ns に限った計算</strong><p>A の電圧降下は\[5\,\mathrm{nH}\times\frac{0.20\,\mathrm A}{2\,\mathrm{ns}}=0.50\,\mathrm V\]B は同じ傾きでインダクタンスが 5 分の 1 なので 0.10 V。3.3 V からそれぞれ引くと 2.8 V と 3.2 V。</p></div>
+<figure class="note-figure"><svg viewBox="0 0 300 263" role="img" aria-label="0から2 nsの間に電流が0.20 A増える。その間だけ電圧はAで2.8 V、Bで3.2 Vになる。"><rect x="107" y="27" width="98" height="197" fill="currentColor" fill-opacity="0.045" stroke="currentColor"/><text x="10" y="17" text-anchor="start" fill="currentColor" font-size="14">電流（A）</text><path d="M58 28V101H282M58 137V224H282" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><path d="M58 101H107L205 40H282" stroke="var(--accent)" stroke-width="3" fill="none" stroke-dasharray="none"/><text x="48" y="45" text-anchor="end" fill="currentColor" font-size="14">0.20</text><text x="48" y="105" text-anchor="end" fill="currentColor" font-size="14">0</text><text x="10" y="128" text-anchor="start" fill="currentColor" font-size="14">IC 端子間（V）</text><path d="M58 150H107V210H205V150H282" stroke="var(--accent)" stroke-width="3" fill="none" stroke-dasharray="none"/><path d="M58 150H107V162H205V150H282" stroke="var(--extra)" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/><text x="47" y="152" text-anchor="end" fill="currentColor" font-size="14">3.3</text><text x="47" y="170" text-anchor="end" fill="var(--extra)" font-size="14">3.2</text><text x="47" y="215" text-anchor="end" fill="var(--accent)" font-size="14">2.8</text><text x="156" y="184" text-anchor="middle" fill="var(--extra)" font-size="14">B  3.2</text><text x="156" y="205" text-anchor="middle" fill="var(--accent)" font-size="14">A  2.8</text><text x="107" y="243" text-anchor="middle" fill="currentColor" font-size="14">0</text><text x="205" y="243" text-anchor="middle" fill="currentColor" font-size="14">2</text><text x="291" y="259" text-anchor="end" fill="currentColor" font-size="14">時間（ns）</text></svg><figcaption>上下で時刻をそろえた計算図。灰色の区間だけ電流が増える。電圧軸は差を拡大し、下端を 0 V にしていない。</figcaption></figure>
+<p>電流が 0.20 A に達して横ばいになると、磁束はもう増えません。電流が流れ続けても、自己誘導による降下はゼロに戻ります。抵抗による降下は電流が流れる限り残る点が違います。</p>
+<p>ここでは配線を一つの部品とみなせるほど信号の伝搬時間が短く、コンデンサーの電圧変化と抵抗を無視できる短時間を切り出しました。実機では IC の電源端子とすぐ近くの接地端子の間で波形を測り、許容範囲と比べます。</p>
+<div class="note-test"><h3>自分で確かめる</h3><p>配置 A で電流が 0.20 A から 0 A へ 4 ns で直線的に減ったら、IC の電圧は 3.3 V より上か下か。</p><details><summary>答えと考え方</summary><p>電流の変化は −0.20 A。降下は \(5\times(-0.20)/4=-0.25\) V。したがって \(3.3-(-0.25)=3.55\) V と上がります。弱まる磁場が、元の向きに電流を流し続けるように働くためです。</p></details></div>
 <p class="note-reference">根拠と続き · <a href="https://www.analog.com/media/jp/training-seminars/tutorials/MT-101.pdf#page=2">Analog Devices「MT-101」デカップリングと実装</a> · <a href="#electromagnetism/induction">自己誘導の原理</a></p>
 <nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/heat-pump"><small>前の記事</small>電気の3倍の熱</a><a href="#science-notes/uv-dose"><small>次の記事</small>LED-UVの強さと照射量</a></nav></section>
 
 <section class="chapter" id="science-notes/uv-dose">
-<p class="note-topic">産業用プリンター · LED-UV硬化</p>
-<h2>同じ80 mJ/cm²でも、硬化の結果が同じとは限らない</h2>
-<p class="note-intro">幅が狭く強いLED-UVランプと、幅が広く弱いランプを比べます。搬送されるインク面に届く総エネルギーをそろえても、照射している最中の強さは違います。</p>
-<p>ここで<strong>放射照度</strong>は、インク面の単位面積へ単位時間に届く光エネルギーです。図では長方形の高さが放射照度、横幅が同じ点の照射時間です。放射照度を時間にわたり足した、単位面積あたりの光エネルギーを<strong>積算照射量</strong>と呼びます。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>A　高く短い照射</strong><div class="note-dose" aria-hidden="true"><span class="note-dose-a"></span></div><p>4 W/cm² × 20 ms</p></div>
-  <div class="note-panel"><strong>B　低く長い照射</strong><div class="note-dose" aria-hidden="true"><span class="note-dose-b"></span></div><p>2 W/cm² × 40 ms</p></div>
-</div>
-<figcaption>二つの座標の縮尺は共通です。高さの単位は W/cm²、横幅の単位は ms。長方形の面積は同じです。実機の分布を長方形に置き換えた比較です。</figcaption>
-</figure>
-<h3>帯の幅と搬送速度が、当たる時間を決める</h3>
-<p>ランプが固定され、媒体が速さ \(v\)（cm/s）で動くとします。照射帯の搬送方向の幅を \(w\)（cm）、一つの点が照射される時間を \(t_{\mathrm{exp}}\)（s）、その点の放射照度を \(E(t)\)（W/cm²）とします。速度100 cm/sで2 cmの帯を横切るなら20 ms、4 cmなら40 msです。</p>
-<div class="eq"><strong>媒体の一点が受ける積算照射量 \(H\)</strong>\[t_{\mathrm{exp}}=\frac{w}{v}\]\[H=\int_0^{t_{\mathrm{exp}}} E(t)\,\mathrm dt\]<p>時刻 \(t=0\) は照射帯に入ったときです。図のAは \(4\times0.020=0.080\,\mathrm{J/cm^2}\)、Bは \(2\times0.040=0.080\,\mathrm{J/cm^2}\)。他の条件を固定し、搬送速度だけを2倍にすれば、同じ照射帯で積算照射量は半分です。</p></div>
-<h3>同じ照射量で試験片を替えてみると何が分かるか</h3>
-<p>光を吸収して反応を始める成分を<strong>光開始剤</strong>と呼びます。光開始剤が吸収しやすい波長は配合により違います。また反応性の高い分子などを介して硬化するラジカル型インクでは、空気中の酸素がその反応種を消費し、表面の硬化を妨げることがあります。短く強い照射と長く弱い照射のどちらが有利かは製品と条件に依存します。色や膜厚が変わると、光の届き方も変わるので結果を別に確かめます。</p>
-<p><strong>設計・評価の確認順。</strong> 保護カバーやインターロックを有効にしたまま、使用波長に対応した測定器で媒体面のピークと積算照射量を測ります。次に同じインク・膜厚・基材で、規定の付着性や耐摩耗性を試験します。表面の手触りだけで膜全体の状態を判断しません。図の80 mJ/cm²は計算例で、硬化の設定値ではありません。</p>
+<p class="note-topic">産業用プリンター · LED-UV</p><h2>強さを半分にしても、インクに届く光の量を保てる？</h2>
+<p class="note-intro">印刷した紙が固定された紫外線ランプの下を通ります。強い光を短く当てる案と、半分の強さの光を長く当てる案。どちらも紙の同じ面積に同じエネルギーを渡せるでしょうか。</p>
+<h3>紙の一点は何秒明るいか</h3>
+<p>図の丸は紙に付いたインクの一点です。紙の速さが毎秒 100 cm なら、0.01 秒で 1 cm。光が当たる帯を搬送方向に 2 cm 進むと、もう外に出ます。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 163" role="img" aria-label="紙の一点が幅2センチの光の帯に入り、10ミリ秒で中央、20ミリ秒で出口に達する。"><rect x="90" y="32" width="120" height="118" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="150" y="21" text-anchor="middle" fill="var(--accent)" font-size="14">光の帯 2 cm</text><g transform="translate(0 51)"><text x="6" y="5" text-anchor="start" fill="currentColor" font-size="14">0 ms</text><path d="M70 0H280" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="none"/><circle cx="90" cy="0" r="5" fill="var(--extra)"/><path d="M97 0L127 0M119.90 -3.69L127 0 119.90 3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/></g><g transform="translate(0 92)"><text x="6" y="5" text-anchor="start" fill="currentColor" font-size="14">10 ms</text><path d="M70 0H280" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="none"/><circle cx="150" cy="0" r="5" fill="var(--extra)"/><path d="M157 0L187 0M179.90 -3.69L187 0 179.90 3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/></g><g transform="translate(0 133)"><text x="6" y="5" text-anchor="start" fill="currentColor" font-size="14">20 ms</text><path d="M70 0H280" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="none"/><circle cx="210" cy="0" r="5" fill="var(--extra)"/><path d="M217 0L247 0M239.90 -3.69L247 0 239.90 3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/></g></svg><figcaption>上から下へ時間が進む。丸は紙と一緒に動く同じインクの点。矢印は搬送方向。</figcaption></figure>
+<div class="eq"><strong>等速搬送での通過時間</strong><p>帯の幅 \(w\)（cm）は搬送速度 \(v\)（cm/s）と通過時間 \(T\)（s）の積。時間を知りたいので速さで割る。\[w=vT\]\[T=\frac{w}{v}=\frac{2}{100}\,\mathrm s=0.020\,\mathrm s\]1 秒は 1,000 ms。幅 2 cm では 20 ms、4 cm では 40 ms。</p></div>
+<h3>グラフのどこがエネルギーになる？</h3>
+<p>インク面 1 cm² に 1 秒あたり何ジュール届くかが放射照度です。1 W は 1 秒あたり 1 J。一定の放射照度に照射時間を掛けると、面積あたりに届いたエネルギー、つまり積算照射量になります。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 333" role="img" aria-label="Aは高さ4で幅20、Bは高さ2で幅40。同じ面積80ミリジュール毎平方センチ。"><text x="150" y="17" text-anchor="middle" fill="currentColor" font-size="14">縦　放射照度（W/cm²）</text><g transform="translate(0 27)"><text x="8" y="17" text-anchor="start" fill="var(--accent)" font-size="14">A　強く短く</text><path d="M44 28V109H275" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><rect x="44" y="29" width="110" height="80" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="33" y="114" text-anchor="middle" fill="currentColor" font-size="14">0</text><text x="33" y="74" text-anchor="middle" fill="currentColor" font-size="14">2</text><text x="33" y="34" text-anchor="middle" fill="currentColor" font-size="14">4</text><path d="M44 69H264M154 29V109" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="3 4"/><text x="44" y="128" text-anchor="middle" fill="currentColor" font-size="14">0</text><text x="154" y="128" text-anchor="middle" fill="currentColor" font-size="14">20</text><text x="264" y="128" text-anchor="middle" fill="currentColor" font-size="14">40</text><text x="99" y="96" text-anchor="middle" fill="var(--accent)" font-size="14">80</text></g><g transform="translate(0 171)"><text x="8" y="17" text-anchor="start" fill="var(--extra)" font-size="14">B　弱く長く</text><path d="M44 28V109H275" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><rect x="44" y="69" width="220" height="40" fill="var(--extra)" fill-opacity="0.18" stroke="var(--extra)"/><text x="33" y="114" text-anchor="middle" fill="currentColor" font-size="14">0</text><text x="33" y="74" text-anchor="middle" fill="currentColor" font-size="14">2</text><text x="33" y="34" text-anchor="middle" fill="currentColor" font-size="14">4</text><path d="M44 69H264M154 29V109" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="3 4"/><text x="44" y="128" text-anchor="middle" fill="currentColor" font-size="14">0</text><text x="154" y="128" text-anchor="middle" fill="currentColor" font-size="14">20</text><text x="264" y="128" text-anchor="middle" fill="currentColor" font-size="14">40</text><text x="99" y="96" text-anchor="middle" fill="var(--extra)" font-size="14">80</text></g><text x="150" y="331" text-anchor="middle" fill="currentColor" font-size="14">横　入口からの時間（ms）</text></svg><figcaption>横と縦の目盛は上下で共通。色のついた面積が 80 mJ/cm²。A の上半分を右下に移すと B の形になる。</figcaption></figure>
+<div class="eq"><strong>長方形の照射で積算照射量を比べる</strong><p>一定の放射照度 \(E\)（W/cm²）に対して、積算照射量 \(H\)（J/cm²）は\[H=ET\]A は \(4\times0.020=0.080\)、B は \(2\times0.040=0.080\)。どちらも 0.080 J/cm²、つまり 80 mJ/cm²。</p></div>
+<h3>山形の照射でも最大値を掛けてよい？</h3>
+<p>端で弱くなるランプなら、最大値で描いた長方形には、実際に届かなかった部分まで入ります。時刻 \(t\)（入口を 0 秒とする）ごとに強さ \(E(t)\) が違うときは、短い時間幅 \(\Delta t\) ごとに細い長方形を作ります。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 169" role="img" aria-label="三角形は同じ高さの長方形の半分。短い時間に分けると細い柱で近似できる。"><text x="150" y="17" text-anchor="middle" fill="currentColor" font-size="14">放射照度（W/cm²）</text><path d="M45 30V119H274" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="none"/><path d="M45 119V39H265V119" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="4 3"/><rect x="45" y="111" width="22" height="8" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="67" y="95" width="22" height="24" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="89" y="79" width="22" height="40" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="111" y="63" width="22" height="56" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="133" y="47" width="22" height="72" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="155" y="47" width="22" height="72" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="177" y="63" width="22" height="56" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="199" y="79" width="22" height="40" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="221" y="95" width="22" height="24" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><rect x="243" y="111" width="22" height="8" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><path d="M45 119L155 39 265 119" stroke="var(--extra)" stroke-width="2.8" fill="none" stroke-dasharray="none"/><text x="31" y="44" text-anchor="middle" fill="currentColor" font-size="14">4</text><text x="36" y="139" text-anchor="middle" fill="currentColor" font-size="14">0</text><text x="155" y="139" text-anchor="middle" fill="currentColor" font-size="14">10</text><text x="265" y="139" text-anchor="middle" fill="currentColor" font-size="14">20</text><text x="150" y="163" text-anchor="middle" fill="currentColor" font-size="14">時間（ms）</text></svg><figcaption>橙線は仮定した照射波形。青い柱は各 2 ms の中央で高さを読んだ近似。外枠の破線はピークが続くと仮定した場合。</figcaption></figure>
+<div class="eq"><strong>時間で変わるときの積算照射量</strong><p>一片は約 \(E(t)\Delta t\)。入口から出口まで全片を足し、時間幅をゼロに近づけたときに近づく値が定積分。末尾の \(\mathrm dt\) は時間について足し合わせることを示す。\[H=\int_0^T E(t)\,\mathrm dt\]高さ 4 W/cm²、底辺 20 ms の三角形なら長方形の半分で 40 mJ/cm²。</p></div>
+<h3>照射量をそろえたら、硬化試験を省ける？</h3>
+<p>紫外線を吸収して反応を始める成分を光開始剤といいます。吸収しやすい波長は成分によって違います。また、電子が対を作らずに残っている粒子をラジカルと呼びます。ここでは次々に分子をつなぐ反応を担います。ラジカルを使うインクでは、空気中の酸素がこれを消費すると表面の硬化が妨げられます。</p>
+<div class="eq"><strong>光の測定と硬化の判定</strong><p>積算照射量が等しくても、吸収された量や反応の進み方まで等しいとは限らない。同じインク、膜厚、基材、波長で、付着性や耐摩耗性を別に比較する。図の値は設定推奨値ではない。</p></div>
+<div class="note-test"><h3>自分で確かめる</h3><p>長方形 A で速度だけ 2 倍にしたら、最大の放射照度と積算照射量はどうなる？</p><details><summary>答えと考え方</summary><p>ランプの出力と距離が同じなら最大値は 4 W/cm² のまま。時間は 10 ms になり、積算照射量は \(4\times0.010=0.040\) J/cm² です。</p></details></div>
 <p class="note-reference">根拠 · <a href="https://phoseon.com/wp-content/uploads/2019/03/Phoseon-White-Paper_April-2018_Power-vs-Irradiance.pdf#page=8">Phoseonの放射照度・積算照射量の技術資料</a> · <a href="https://www.osti.gov/etdeweb/servlets/purl/20051927#page=9">印刷用UV硬化における酸素阻害</a></p>
-<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/decoupling"><small>前の記事</small>数mmの配線と電源</a><a href="#science-notes/dew"><small>次の記事</small>チラー配管の結露</a></nav></section>
+<nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/decoupling"><small>前の記事</small>配線と瞬間的な電圧降下</a><a href="#science-notes/dew"><small>次の記事</small>チラー配管の結露</a></nav></section>
 
 <section class="chapter" id="science-notes/dew">
-<p class="note-topic">産業用プリンター · ランプ冷却</p>
-<h2>継手がぬれた。冷却水が漏れたのか、空気が結露したのか</h2>
-<p class="note-intro">水冷式LED-UVランプの配管を考えます。冷却液の温度を同じにしたままでも、湿度の高い日にだけ配管表面に水滴が出ることがあります。冷却液と外気の温度差より先に、配管表面と露点を比べます。</p>
-<p><strong>露点</strong>とは、空気中の水蒸気の量と圧力をほぼ一定に保って空気を冷やしたとき、水蒸気が飽和する温度です。飽和とは、その温度で空気中に存在できる水蒸気が上限に達した状態です。冷たい配管に接した空気が露点より下まで冷えると、水滴が生じ得ます。</p>
-<figure class="note-figure">
-<div class="note-pair">
-  <div class="note-panel"><strong>乾いた日</strong><div class="note-pipe" aria-hidden="true"></div><p>表面20 ℃ ＞ 露点 約15 ℃</p></div>
-  <div class="note-panel"><strong>湿った日</strong><div class="note-pipe note-pipe-wet" aria-hidden="true"></div><p>表面20 ℃ ＜ 露点 約24 ℃</p></div>
-</div>
-<figcaption>どちらも室温30 ℃、配管表面20 ℃とした例。左は相対湿度40%、右は70%。配管外側の丸は周囲の空気から生じる水滴です。</figcaption>
-</figure>
-<h3>設定値と、空気に触れる面の温度を分ける</h3>
-<p>相対湿度は、今の空気が含む水蒸気の圧力を、その温度で飽和する圧力で割った割合です。例えば気温30 ℃・相対湿度70%の露点は約24 ℃になります。空気が当たる配管外面の温度を \(T_s\)、その周囲の空気の露点を \(T_d\) とし、両方を℃で比べます。チラーの表示値が同じでも、配管の外面温度は断熱材の厚さ、継手、風、配管の位置によって違います。</p>
-<div class="eq"><strong>表面結露の温度条件</strong>\[T_s \lt T_d\]<p>周囲の空気にさらされた表面では、露点を下回ると結露し得ます。計測誤差や一時的な湿度上昇もあるため、露点ぎりぎりで設計しません。</p></div>
-<h3>現場で二つの原因を切り分ける</h3>
-<p>水滴の近くで気温と湿度を測り、露点を求めます。湿度センサーを離れた空調の吹き出し口に置いたままだと、実際に配管に触れる空気の値を見落とします。機器の手順に沿い、外装・継手・受け皿の水の位置と発生時刻、冷却回路の圧力や液量の推移も照合します。露点以下なら結露の説明がつきますが、漏れが併発していないかは別途確認します。</p>
-<p><strong>設計の選択肢。</strong> 配管の断熱と水蒸気を通しにくい外装、周囲の除湿、機器の許容条件内での冷媒温度設定を比較します。単に設定を上げるとランプの許容温度や出力条件を外す場合があるため、先にメーカーの冷却条件を確認します。冷たい飲料の缶に付く水滴も、同じく空気由来です。</p>
+<p class="note-topic">産業用プリンター · ランプ冷却</p><h2>昨日と同じ 20 ℃ の配管に、今日は水滴。漏れだろうか？</h2>
+<p class="note-intro">水冷式の紫外線ランプで、冷却液の温度を調整する装置をチラーと呼びます。チラーの設定は変えていないのに、配管の継手がぬれました。もし水が管の外から来たのなら、何を測れば説明できるでしょう。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 190" role="img" aria-label="30度の空気中で外面20度の管に水滴が付く。温湿度は管の近く、表面温度は管の外で測る。"><text x="150" y="18" text-anchor="middle" fill="currentColor" font-size="14">周囲の空気 30 ℃・湿度 70 %</text><rect x="25" y="67" width="250" height="58" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><rect x="25" y="79" width="250" height="34" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="150" y="102" text-anchor="middle" fill="currentColor" font-size="14">管の中を流れる冷却液</text><path d="M78 40L78 66M81.69 58.90L78 66 74.31 58.90" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="90" y="49" text-anchor="start" fill="var(--extra)" font-size="14">外面 20 ℃</text><path d="M70 126q-13 18 0 20q13 -2 0 -20" stroke="var(--accent)" stroke-width="1" fill="var(--accent)" stroke-dasharray="none"/><path d="M108 126q-13 18 0 20q13 -2 0 -20" stroke="var(--accent)" stroke-width="1" fill="var(--accent)" stroke-dasharray="none"/><path d="M126 126q-13 18 0 20q13 -2 0 -20" stroke="var(--accent)" stroke-width="1" fill="var(--accent)" stroke-dasharray="none"/><path d="M221 126q-13 18 0 20q13 -2 0 -20" stroke="var(--accent)" stroke-width="1" fill="var(--accent)" stroke-dasharray="none"/><text x="150" y="173" text-anchor="middle" fill="currentColor" font-size="14">水滴の元は管の外にもある</text></svg><figcaption>管を横から切った図。温度を比較する場所は矢印の先。冷却装置の表示温度だけでは外面の温度は決まらない。</figcaption></figure>
+<h3>同じ室温で、湿度だけが上がったら？</h3>
+<p>空気を構成する気体のうち、水蒸気が受け持つ圧力に注目します。液体の水から飛び出す分子と、水面に戻る分子の数がつり合うときの水蒸気の圧力を飽和水蒸気圧といいます。温度が下がると飛び出しにくくなり、より低い圧力でつり合います。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 212" role="img" aria-label="飽和水蒸気圧は気温30度で42.46、24度で29.8、20度で23.4、15度で17.0ヘクトパスカル。"><text x="150" y="16" text-anchor="middle" fill="currentColor" font-size="14">飽和水蒸気圧（hPa）</text><g transform="translate(0 44)"><text x="48" y="4" text-anchor="end" fill="currentColor" font-size="14">30 ℃</text><rect x="58" y="-11" width="178.332" height="20" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="243.332" y="5" text-anchor="start" fill="currentColor" font-size="14">42.46</text></g><g transform="translate(0 84)"><text x="48" y="4" text-anchor="end" fill="currentColor" font-size="14">24 ℃</text><rect x="58" y="-11" width="125.16000000000001" height="20" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="190.16000000000003" y="5" text-anchor="start" fill="currentColor" font-size="14">29.8</text></g><g transform="translate(0 124)"><text x="48" y="4" text-anchor="end" fill="currentColor" font-size="14">20 ℃</text><rect x="58" y="-11" width="98.28" height="20" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="195" y="5" text-anchor="start" fill="currentColor" font-size="14">23.4</text></g><g transform="translate(0 164)"><text x="48" y="4" text-anchor="end" fill="currentColor" font-size="14">15 ℃</text><rect x="58" y="-11" width="71.4" height="20" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)"/><text x="136.4" y="5" text-anchor="start" fill="currentColor" font-size="14">17.0</text></g><path d="M183 27V180" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="5 3"/><text x="150" y="202" text-anchor="middle" fill="var(--extra)" font-size="14">破線　湿度 70 % のとき 29.7 hPa</text></svg><figcaption>棒の長さは水面と空気の間で蒸発と凝縮がつり合う圧力。米国気象局の近似式による丸め値。破線は冷やす前の水蒸気の圧力。</figcaption></figure>
+<p>相対湿度は実際の水蒸気の圧力が、同じ温度の飽和水蒸気圧の何％かを表します。図の単位 hPa は 100 Pa。室温 30 ℃ の棒を基準に、実際の圧力を逆算します。</p>
+<div class="eq"><strong>相対湿度から水蒸気の圧力へ</strong><p>飽和水蒸気圧に湿度を小数にした値を掛ける。単位はどちらも hPa。\[42.46\times0.40\approx17.0\]\[42.46\times0.70\approx29.7\]</p></div>
+<h3>配管のそばで何度まで冷やせる？</h3>
+<p>空気の圧力と水蒸気の割合を変えずに冷やすと、図の棒が短くなり、やがて水蒸気の圧力と一致します。この温度が露点です。17.0 hPa なら約 15 ℃。29.7 hPa なら破線が 24 ℃ の棒の右端にほぼ重なります。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 158" role="img" aria-label="外面温度20度。乾いた日は露点15度より5度高く、湿った日は露点24度より4度低い。"><text x="150" y="16" text-anchor="middle" fill="currentColor" font-size="14">外面 20 ℃ を固定</text><path d="M150 24V131" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/><text x="9" y="41" text-anchor="start" fill="currentColor" font-size="14">湿度 40 %</text><path d="M60 57L150 57M142.90 53.31L150 57 142.90 60.69" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="60" cy="57" r="3" fill="var(--accent)"/><text x="205" y="62" text-anchor="middle" fill="var(--accent)" font-size="14">差 ＋5 ℃</text><text x="9" y="93" text-anchor="start" fill="currentColor" font-size="14">湿度 70 %</text><path d="M222 109L150 109M157.10 112.69L150 109 157.10 105.31" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><circle cx="222" cy="109" r="4" fill="var(--extra)"/><text x="76" y="114" text-anchor="middle" fill="var(--extra)" font-size="14">差 −4 ℃</text><text x="60" y="149" text-anchor="middle" fill="currentColor" font-size="14">15 ℃</text><text x="150" y="149" text-anchor="middle" fill="currentColor" font-size="14">20 ℃</text><text x="222" y="149" text-anchor="middle" fill="currentColor" font-size="14">24 ℃</text></svg><figcaption>丸が露点。矢印は露点から外面温度までの差。左向きなら外面のほうが低い。</figcaption></figure>
+<p>湿った日は 20 ℃ の外面で、飽和水蒸気圧は 23.4 hPa。近づいてきた空気の 29.7 hPa はそれを超えるため、表面では水に戻る分子が優勢になり、水滴が育ち得ます。</p>
+<div class="eq"><strong>結露の起こりやすさを見る温度差</strong><p>外面温度を \(T\)、周囲の露点を \(D\)（ともに ℃）とする。\[T-D\lt0\]なら結露し得る。乾いた日は約 ＋5 ℃、湿った日は約 −4 ℃。負でも漏れの併発は否定できない。</p></div>
+<div class="note-test"><h3>自分で確かめる</h3><p>外面が 25 ℃、露点が 24 ℃。それぞれ最大 1 ℃ ずれる測定なら、結露しないと断定できる？</p><details><summary>答えと考え方</summary><p>最も不利な組は外面 24 ℃、露点 25 ℃。差は −1 ℃ で断定できません。継手のすぐ近くで同時に測り、漏れの有無は液量や圧力の経時変化と機器所定の点検で別に確かめます。</p></details></div>
 <p class="note-reference">根拠 · <a href="https://www.weather.gov/source/zhu/ZHU_Training_Page/definitions/dry_wet_bulb_definition/dry_wet_bulb.html">米国気象局の露点の定義</a> · <a href="https://www.weather.gov/media/epz/wxcalc/rhTdFromWetBulb.pdf">露点換算に使った米国気象局の近似式</a> · <a href="https://www.smcworld.com/catalog/Chiller-en/mpv/cat43-hecr_en/data/cat43-hecr_en.pdf#page=28">SMCのチラー資料にある配管表面の結露注意事項</a></p>
 <nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/uv-dose"><small>前の記事</small>LED-UVの強さと照射量</a><a href="#science-notes/inkjet"><small>次の記事</small>インク滴のサテライト</a></nav></section>
 
 <section class="chapter" id="science-notes/inkjet">
-<p class="note-topic">産業用プリンター · インクジェット吐出</p>
-<h2>一発の吐出で、なぜ主滴の後ろに小さな滴ができるのか</h2>
-<p class="note-intro">印刷面の主ドットの近くに細かな点が出たとします。基材への着弾後に飛び散ったのか、空中ですでに別の滴ができていたのか。設計で先に分けたいのは、その二つです。</p>
-<figure class="note-figure">
-<div class="note-drop-frames">
-  <div class="note-panel"><strong>① 伸びる</strong><div class="note-jet jet-thread" aria-hidden="true"><i></i><b></b><em></em></div><p>ノズルから先端と液糸が伸びる。</p></div>
-  <div class="note-panel"><strong>② ちぎれる</strong><div class="note-jet jet-broken" aria-hidden="true"><i></i><b></b><em></em></div><p>液糸のくびれが切れ、小滴が残る。</p></div>
-  <div class="note-panel"><strong>③ 飛ぶ</strong><div class="note-jet jet-flight" aria-hidden="true"><i></i><b></b><em></em></div><p>主滴と小滴を別々に追う。</p></div>
-</div>
-<figcaption>灰色の口がノズル、青い大きな丸が主滴、細い青線が液糸、小さな丸がサテライトです。下が吐出方向。切れる場所や小滴の個数は例示です。</figcaption>
-</figure>
-<h3>パルスが終わっても、伸びた液体は動く</h3>
-<p>ピエゾ式の必要時吐出では、加えた電圧で変形する素子がインク室を押し引きし、圧力変化がノズルに届きます。先端は慣性で進むので、パルスのあとにも先端とノズルの間の液糸が伸びることがあります。細く長くなった液糸は、表面積を小さくする方向に働く表面張力で、太い部分が太く、くびれが細くなり、切れます。液糸が主滴に吸収される場合も、ちぎれて<strong>サテライト</strong>という副滴になる場合もあります。粘性は液体内部の相対運動を妨げ、変形の速さに影響します。</p>
-<p>小さな滴の径と体積の関係を見積もります。飛翔中の滴を球とみなし、体積を \(V\)（m³）、直径を \(d\)（m）とします。球の体積は直径の3乗に比例するので、体積の比ほどには見た目の直径は変わりません。</p>
-<div class="eq"><strong>球形と仮定したときの等価直径</strong>\[V=\frac{\pi d^3}{6}\]\[d=\left(\frac{6V}{\pi}\right)^{1/3}\]<p>1 pL（ピコリットル）は \(10^{-15}\,\mathrm{m^3}\)。体積10 pLの主滴は約27 µm、0.5 pLの副滴でも約10 µmです。基材上のドット径ではありません。</p></div>
-<h3>一枚の静止画より、吐出から着弾までの時系列</h3>
-<p>吐出信号から観察までの遅れをそろえ、早い時刻から着弾直前までの像を並べます。再現性がある吐出では、複数ショットを照明のタイミングをずらして撮り、各時刻を作る観察法があります。ショットごとの差を疑うなら、同じ遅れで何度も撮るか、一回の吐出を高速撮影します。追走滴が主滴と合体することもあるため、早い時刻の副滴の有無だけで印刷面への影響を判定しません。</p>
-<p><strong>設計の切り分け。</strong> 波形を替えた効果を調べるときは、ノズル・インク・温度・吐出周期を固定し、主滴と副滴の速度、飛翔方向、着弾時に分かれているかを比較します。液糸が切れる前から斜めに出る場合と、空中はまっすぐで着弾した瞬間に散る場合では、調べる箇所が変わります。蛇口にできる液体のくびれは、寸法や粘性が異なるものの、同じ分断の入り口を目で見られる例です。</p>
+<p class="note-topic">産業用プリンター · 吐出</p><h2>印刷した点の隣に小さな点。飛んでいる途中で何が起きた？</h2>
+<p class="note-intro">インクを一度だけ出したのに、紙には点が二つ。紙に当たってから飛び散ったのか、紙に触れる前から二滴だったのか。印刷面だけでは区別できません。吐出口であるノズルから着弾までを、横から見てみます。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 225" role="img" aria-label="ノズルから伸びた液糸が切れて主滴の後ろに副滴が残る。飛行中に合体する場合もある。"><g transform="translate(49 0)"><text x="0" y="18" text-anchor="middle" fill="currentColor" font-size="14">液糸が伸びる</text><rect x="-31" y="30" width="22" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><rect x="9" y="30" width="22" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><circle cx="0" cy="100" r="17" fill="var(--accent)"/><path d="M-8 38Q-1 64 -6 94H6Q1 64 8 38Z" stroke="var(--accent)" stroke-width="1" fill="var(--accent)" stroke-dasharray="none"/><path d="M-44 193H44" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="none"/></g><g transform="translate(150 0)"><text x="0" y="18" text-anchor="middle" fill="currentColor" font-size="14">副滴が残る</text><rect x="-31" y="30" width="22" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><rect x="9" y="30" width="22" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><circle cx="0" cy="132" r="17" fill="var(--accent)"/><circle cx="0" cy="75" r="7" fill="var(--accent)"/><path d="M-44 193H44" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="none"/></g><g transform="translate(251 0)"><text x="0" y="18" text-anchor="middle" fill="currentColor" font-size="14">合体した例</text><rect x="-31" y="30" width="22" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><rect x="9" y="30" width="22" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/><circle cx="0" cy="171" r="17" fill="var(--accent)"/><path d="M-44 193H44" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="none"/></g><text x="150" y="216" text-anchor="middle" fill="currentColor" font-size="14">上がノズル　下の線が印刷面</text></svg><figcaption>左から時間順。同じ視点で、主滴は大きな丸、副滴は小さな丸。合体時のわずかな径の変化は省略した。</figcaption></figure>
+<h3>押すのをやめても尾が伸びるのはなぜ？</h3>
+<p>インクを押し出す圧力が弱まっても、先端は慣性で進みます。後部のほうが遅くなると、その間のインクが細い糸のように伸びます。この液糸がちぎれて大きな主滴の後ろに残る小さな滴が、副滴、またはサテライトです。</p>
+<h3>表面を縮める力で、かえってちぎれる？</h3>
+<p>インクなどの液体の表面が面積を減らすように引っ張り合う性質が表面張力です。細い円筒を縦に二つ割りにするつもりで考えると、半分の液体を押し広げる力と、切り口の両端で引き戻す力がつり合います。</p>
+<figure class="note-figure"><svg viewBox="0 0 300 192" role="img" aria-label="円筒の右半分を圧力が右へ押し、切り口の上下で表面張力が左へ引く。"><path d="M136 37A59 59 0 0 1 136 155Z" stroke="var(--accent)" stroke-width="2" fill="var(--equation)" stroke-dasharray="none"/><path d="M136 37A59 59 0 0 0 136 155" stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="4 4"/><path d="M136 37L68 37M75.10 40.69L68 37 75.10 33.31" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M136 155L68 155M75.10 158.69L68 155 75.10 151.31" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M195 96L259 96M251.90 92.31L259 96 251.90 99.69" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="none"/><text x="86" y="22" text-anchor="middle" fill="var(--extra)" font-size="14">表面張力</text><text x="86" y="178" text-anchor="middle" fill="var(--extra)" font-size="14">表面張力</text><text x="241" y="80" text-anchor="middle" fill="var(--accent)" font-size="14">圧力差</text><text x="99" y="100" text-anchor="middle" fill="currentColor" font-size="14">直径</text><text x="222" y="181" text-anchor="middle" fill="currentColor" font-size="14">軸は紙の奥</text></svg><figcaption>円筒の軸に垂直な断面。右半分だけに注目する。青い矢印は曲面全体で合計した力、橙は縁の 2 か所で引く力。</figcaption></figure>
+<p>半径を \(r\)（m）、表面の縁 1 m あたりの引く力を \(\gamma\)（N/m）、内圧から外圧を引いた差を \(p\)（Pa）とします。軸方向 1 m あたりで考えると、圧力差が生む力の水平成分の合計は、圧力差に曲面を横から見た幅（直径）を掛けた値です。斜めの小面では、力の横成分も見かけの幅も同じ割合で小さくなるためです。</p>
+<div class="eq"><strong>ヤング・ラプラスの式の円筒の場合</strong><p>静止した円筒で、単位長さあたりの力をつり合わせると\[2rp=2\gamma\]\[p=\frac{\gamma}{r}\]半径が半分なら同じ表面張力で圧力差は 2 倍。単位は N/m²。</p></div>
+<figure class="note-figure"><svg viewBox="0 0 300 155" role="img" aria-label="長い液糸の細い首から両側のふくらみへ液が移り、首がさらに細くなる。"><g transform="translate(0 37)"><path d="M20 -18Q60 -38 103 -18Q150 -6 197 -18Q240 -38 280 -18V18Q240 38 197 18Q150 6 103 18Q60 38 20 18Z" stroke="var(--accent)" stroke-width="1.6" fill="var(--equation)" stroke-dasharray="none"/><path d="M147 0L88 0M95.10 3.69L88 0 95.10 -3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M153 0L212 0M204.90 -3.69L212 0 204.90 3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/></g><g transform="translate(0 112)"><path d="M20 -18Q60 -38 103 -18Q150 10 197 -18Q240 -38 280 -18V18Q240 38 197 18Q150 -10 103 18Q60 38 20 18Z" stroke="var(--accent)" stroke-width="1.6" fill="var(--equation)" stroke-dasharray="none"/><path d="M147 0L88 0M95.10 3.69L88 0 95.10 -3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/><path d="M153 0L212 0M204.90 -3.69L212 0 204.90 3.69" stroke="var(--extra)" stroke-width="2" fill="none" stroke-dasharray="none"/></g><text x="150" y="77" text-anchor="middle" fill="currentColor" font-size="14">くびれが細くなる ↓</text></svg><figcaption>液糸の一部を横向きに拡大。上から下へ時間が進む。矢印は液体の流れ。長く緩やかな起伏の場合を示す。</figcaption></figure>
+<p>軸に沿う曲がりが小さい長い起伏では、細い首のほうが内圧が高くなります。液体が両隣に押し出され、首がさらに細くなる。こうして小さな太さの差が育つ現象をレイリー・プラトー不安定性といいます。短い起伏では軸方向の曲がりも効き、同じ説明で必ず切れるとは言えません。</p>
+<h3>小さく見える副滴にはどれだけ入っている？</h3>
+<figure class="note-figure"><svg viewBox="0 0 300 151" role="img" aria-label="同倍率の球で直径が半分なら体積は8分の1。"><circle cx="81" cy="65" r="48" fill="var(--accent)"/><circle cx="223" cy="65" r="24" fill="var(--extra)"/><path d="M33 65H129M199 65H247" stroke="var(--surface)" stroke-width="2.5" fill="none" stroke-dasharray="none"/><text x="81" y="134" text-anchor="middle" fill="currentColor" font-size="14">直径 20 µm</text><text x="223" y="134" text-anchor="middle" fill="currentColor" font-size="14">直径 10 µm</text><text x="223" y="26" text-anchor="middle" fill="var(--extra)" font-size="14">体積は 1/8</text></svg><figcaption>横線が球の直径。半径も高さも奥行きも半分になる。印刷面に広がった跡の直径には使えない。</figcaption></figure>
+<p>飛行中の滴を球とみなし、直径を \(d\)（µm）、体積を \(V\)（µm³）とします。球の体積は半径の 3 乗に円周率の 4/3 倍を掛けたもの。半径を直径の半分に置き換えます。</p>
+<div class="eq"><strong>球形の滴の体積</strong><p>\[V=\frac{4\pi}{3}(\frac{d}{2})^3=\frac{\pi d^3}{6}\]直径の比が \(10/20=1/2\) なら体積比は \((1/2)^3=1/8\)。画像の面積比は \(1/4\) なので、面積比をそのまま使うと 2 倍に見積もる。</p></div>
+<div class="note-test"><h3>自分で確かめる</h3><p>副滴の直径が主滴の 3 分の 1 なら、体積は主滴の何倍？　途中でこの副滴が見えたら、紙にも二点残る？</p><details><summary>答えと考え方</summary><p>体積は \(1/27\) 倍。先頭の図のように合体することがあるので、着弾直前まで同じ吐出を高速撮影します。別の吐出を時刻だけ変えて並べると、吐出ごとのばらつきを時間変化と取り違える恐れがあります。</p></details></div>
 <p class="note-reference">根拠と続き · <a href="https://www.mdpi.com/2227-9717/10/5/932#sec2dot2-processes-10-00932">査読レビューの形成過程と観察例</a> · <a href="https://doi.org/10.1016/j.jmapro.2023.08.021">Wangほかの駆動波形の研究</a> · <a href="#fluid-mechanics/interfaces">表面張力と界面</a></p>
 <nav class="chapter-navigation" aria-label="前後の記事"><a href="#science-notes/dew"><small>前の記事</small>チラー配管の結露</a></nav></section></article>
     <section id="chemistry" class="reader-subject-page chapter" hidden>
